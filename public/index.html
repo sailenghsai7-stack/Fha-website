@@ -1,5 +1,697 @@
 <!DOCTYPE html>
-<html>
-<head><title>FHA AI Website</title></head>
-<body><h1>Ready for AI prompt...</h1></body>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nook Cafe × Bar | Chiang Mai</title>
+  <meta name="description" content="A cozy sanctuary in Chiang Mai serving artisanal single-origin coffee by day and craft botanical cocktails by night. Open daily 8:00 AM - 11:00 PM.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nook: {
+              black: '#0a0908',
+              surface: '#141210',
+              card: '#1c1916',
+              border: '#2c2723',
+              accent: '#d4a373',
+              'accent-hover': '#c58f5e',
+              amber: '#e29553',
+              muted: '#9e968f',
+              light: '#f5f0eb'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle noise texture overlay & animations */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 30%, rgba(212, 163, 115, 0.15), transparent 70%);
+    }
+    .card-glow:hover {
+      box-shadow: 0 10px 30px -10px rgba(212, 163, 115, 0.12);
+    }
+    ::selection {
+      background-color: #d4a373;
+      color: #0a0908;
+    }
+  </style>
+</head>
+
+<body class="bg-nook-black text-nook-light font-sans antialiased overflow-x-hidden selection:bg-nook-accent selection:text-nook-black">
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-nook-border/40 backdrop-blur-md bg-nook-black/85">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="group flex flex-col items-start focus:outline-none">
+        <span class="font-serif text-2xl tracking-widest text-nook-light group-hover:text-nook-accent transition-colors">NOOK</span>
+        <span class="text-[9px] uppercase tracking-[0.3em] text-nook-muted group-hover:text-nook-light transition-colors">Cafe × Bar • Chiang Mai</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wider uppercase text-nook-muted">
+        <a href="#about" class="hover:text-nook-accent transition-colors duration-200">The Nook</a>
+        <a href="#menu" class="hover:text-nook-accent transition-colors duration-200">Menu</a>
+        <a href="#hours" class="hover:text-nook-accent transition-colors duration-200">Hours</a>
+        <a href="#location" class="hover:text-nook-accent transition-colors duration-200">Location</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="hidden md:flex items-center gap-4">
+        <a href="#menu" class="px-5 py-2.5 text-xs font-semibold uppercase tracking-wider bg-transparent border border-nook-accent text-nook-accent hover:bg-nook-accent hover:text-nook-black transition-all duration-300 rounded-sm">
+          Explore Menu
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-nook-light p-2 focus:outline-none" aria-label="Toggle navigation">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+          <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-nook-surface border-b border-nook-border px-6 py-6 space-y-4">
+      <a href="#about" class="mobile-link block text-base uppercase tracking-wider text-nook-muted hover:text-nook-accent transition-colors">The Nook</a>
+      <a href="#menu" class="mobile-link block text-base uppercase tracking-wider text-nook-muted hover:text-nook-accent transition-colors">Menu</a>
+      <a href="#hours" class="mobile-link block text-base uppercase tracking-wider text-nook-muted hover:text-nook-accent transition-colors">Hours</a>
+      <a href="#location" class="mobile-link block text-base uppercase tracking-wider text-nook-muted hover:text-nook-accent transition-colors">Location</a>
+      <div class="pt-4 border-t border-nook-border">
+        <a href="#menu" class="mobile-link block text-center py-3 text-xs font-semibold uppercase tracking-wider bg-nook-accent text-nook-black rounded-sm">
+          View Menu
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center pt-20 px-6 hero-glow overflow-hidden">
+    <!-- Atmospheric Ambient Elements -->
+    <div class="absolute inset-0 z-0 opacity-40 mix-blend-luminosity bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=2000');"></div>
+    <div class="absolute inset-0 z-0 bg-gradient-to-t from-nook-black via-nook-black/90 to-nook-black/60"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center py-16">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-nook-accent/40 bg-nook-surface/80 text-nook-accent text-xs uppercase tracking-widest mb-6">
+        <span class="w-2 h-2 rounded-full bg-nook-amber animate-pulse"></span>
+        Nimmanhaemin • Chiang Mai
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-nook-light leading-[1.1] mb-6">
+        Chiang Mai’s Daylight Brews &amp; <span class="text-nook-accent italic font-normal">Twilight Spirits</span>.
+      </h1>
+
+      <p class="text-base sm:text-lg md:text-xl text-nook-muted max-w-2xl mx-auto font-light leading-relaxed mb-10">
+        A tranquil haven tucked away from the bustling streets. Discover single-origin Northern Thai pour-overs under the morning sun and crafted apothecary cocktails after dark.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#menu" class="w-full sm:w-auto px-8 py-4 bg-nook-accent text-nook-black font-semibold uppercase tracking-wider text-xs rounded-sm hover:bg-nook-accent-hover transition-all duration-300 shadow-lg shadow-nook-accent/20">
+          View Menu
+        </a>
+        <a href="#about" class="w-full sm:w-auto px-8 py-4 bg-nook-card border border-nook-border text-nook-light font-medium uppercase tracking-wider text-xs rounded-sm hover:border-nook-accent/60 transition-all duration-300">
+          Discover The Space
+        </a>
+      </div>
+
+      <!-- Quick info badges -->
+      <div class="mt-16 pt-8 border-t border-nook-border/40 grid grid-cols-2 sm:grid-cols-3 gap-6 text-center text-xs text-nook-muted">
+        <div>
+          <span class="block text-nook-accent font-serif text-lg font-bold">08:00 – 23:00</span>
+          <span>Daily Operations</span>
+        </div>
+        <div>
+          <span class="block text-nook-accent font-serif text-lg font-bold">Single-Origin</span>
+          <span>Lanna Highlands Coffee</span>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <span class="block text-nook-accent font-serif text-lg font-bold">Botanical</span>
+          <span>Craft Bar &amp; Vinyl Lounge</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-nook-muted hover:text-nook-accent transition-colors flex flex-col items-center gap-1.5 text-[10px] uppercase tracking-widest">
+      <span>Scroll</span>
+      <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 px-6 border-t border-nook-border/60 bg-nook-surface relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Story Text -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-nook-accent">Our Concept</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight text-nook-light">
+            An Intimate Sanctuary Built for Slow Living.
+          </h2>
+          <p class="text-nook-muted leading-relaxed font-light">
+            Founded with a passion for Chiang Mai’s lush mountain coffee harvest and the romantic allure of speakeasy culture, <strong class="text-nook-light font-medium">Nook Cafe × Bar</strong> was designed as your personal corner of calm.
+          </p>
+          <p class="text-nook-muted leading-relaxed font-light">
+            By day, sunlight filters through hanging ferns as our baristas draw nuanced notes from local Chiang Rai and Mae Hong Son roasts. When dusk settles at 6:00 PM, the warm pendant lamps dim, the vinyl turntable spins low jazz, and the bar comes alive with house-distilled botanicals, smoked herbs, and refined classics.
+          </p>
+
+          <div class="pt-4 grid grid-cols-2 gap-6">
+            <div class="border-l-2 border-nook-accent pl-4">
+              <h4 class="font-serif text-xl font-bold text-nook-light">Daylight Haven</h4>
+              <p class="text-xs text-nook-muted mt-1">Specialty roasts, cozy work tables, handcrafted cold brews &amp; warm pastries.</p>
+            </div>
+            <div class="border-l-2 border-nook-accent pl-4">
+              <h4 class="font-serif text-xl font-bold text-nook-light">Nocturnal Vibe</h4>
+              <p class="text-xs text-nook-muted mt-1">Bespoke cocktails, smoky mezcals, vinyl playlists, and quiet whispers.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Collage -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <div class="overflow-hidden rounded-sm aspect-[4/5] bg-nook-card border border-nook-border">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=900" alt="Espresso Bar" class="w-full h-full object-cover grayscale-[20%] hover:scale-105 transition-transform duration-700">
+            </div>
+            <div class="p-6 bg-nook-card rounded-sm border border-nook-border text-center">
+              <span class="block font-serif text-3xl font-bold text-nook-accent">100%</span>
+              <span class="text-xs uppercase tracking-wider text-nook-muted mt-1 block">Locally Sourced Thai Coffee</span>
+            </div>
+          </div>
+          <div class="space-y-4 pt-8">
+            <div class="p-6 bg-nook-card rounded-sm border border-nook-border text-center">
+              <span class="block font-serif text-3xl font-bold text-nook-accent">15+</span>
+              <span class="text-xs uppercase tracking-wider text-nook-muted mt-1 block">Signature Craft Libations</span>
+            </div>
+            <div class="overflow-hidden rounded-sm aspect-[4/5] bg-nook-card border border-nook-border">
+              <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=900" alt="Artisan Cocktail" class="w-full h-full object-cover grayscale-[20%] hover:scale-105 transition-transform duration-700">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Menu Section -->
+  <section id="menu" class="py-24 px-6 bg-nook-black border-t border-nook-border/60">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-nook-accent">Curated Selections</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-nook-light mt-2 mb-4">The Nook Tasting Menu</h2>
+        <p class="text-nook-muted text-sm sm:text-base font-light">From balanced morning acidity to dark evening elixirs, each recipe is crafted with precision. Prices listed in Thai Baht (THB).</p>
+
+        <!-- Category Filters -->
+        <div class="flex items-center justify-center gap-2 sm:gap-4 mt-8 flex-wrap">
+          <button data-filter="all" class="menu-tab active px-5 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition-all bg-nook-accent text-nook-black border border-nook-accent">
+            All Items
+          </button>
+          <button data-filter="coffee" class="menu-tab px-5 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition-all bg-nook-card text-nook-muted border border-nook-border hover:text-nook-light">
+            Specialty Coffee
+          </button>
+          <button data-filter="cocktails" class="menu-tab px-5 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition-all bg-nook-card text-nook-muted border border-nook-border hover:text-nook-light">
+            Signature Cocktails
+          </button>
+          <button data-filter="bites" class="menu-tab px-5 py-2 text-xs font-semibold uppercase tracking-wider rounded-sm transition-all bg-nook-card text-nook-muted border border-nook-border hover:text-nook-light">
+            Savory &amp; Sweets
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" id="menu-items">
+
+        <!-- Item 1: Coffee -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="coffee">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Chiang Mai Dirty</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 140</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              Double ristretto extracted over chilled, velvety house sweet milk and mountain fresh cream. Rich, layered, unhurried.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Signature</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Medium Roast</span>
+          </div>
+        </div>
+
+        <!-- Item 2: Coffee -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="coffee">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Yuzu Cascara Cold Brew</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 160</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              16-hour slow drip Pang Khon coffee, sparkling tonic water, Japanese yuzu extract, and infused dried coffee cascara tea.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Refreshing</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Fruity &amp; Crisp</span>
+          </div>
+        </div>
+
+        <!-- Item 3: Coffee -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="coffee">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Single-Origin V60 Pour Over</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 170</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              Anaerobic natural process beans from Mae Rim. Tasting notes of wild strawberry, tropical floral blossom, and honeycomb.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Hand Pour</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Light Roast</span>
+          </div>
+        </div>
+
+        <!-- Item 4: Coffee -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="coffee">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Smoked Sea Salt Caramel Latte</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 150</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              Silky steamed oat milk, local espresso, artisanal burnt brown sugar syrup, topped with charred rosemary and sea salt flakes.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Comforting</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Oat Milk</span>
+          </div>
+        </div>
+
+        <!-- Item 5: Cocktail -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="cocktails">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Lanna Mist Negroni</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 360</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              Thai botanical gin infused with wild lemongrass, Campari, sweet vermouth, smoked tableside with northern pine wood smoke.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Smoked</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">House Special</span>
+          </div>
+        </div>
+
+        <!-- Item 6: Cocktail -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="cocktails">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Midnight Nook Espresso Martini</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 340</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              Nook espresso concentrate, vanilla bean-infused vodka, cacao liqueur, shaken hard with black cardamom foam.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Cafe × Bar Fusion</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Smooth</span>
+          </div>
+        </div>
+
+        <!-- Item 7: Cocktail -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="cocktails">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Twilight Jasmine Highball</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 320</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              Small batch bourbon, clarified green apple cordial, cold-brewed jasmine blossoms, effervescent mineral water, crystal block ice.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Floral</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Effervescent</span>
+          </div>
+        </div>
+
+        <!-- Item 8: Bites -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="bites">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Truffle Brioche Melt</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 220</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              Artisan sourdough brioche, aged Gruyère, smoked scamorza, wild forest mushrooms, and Italian black truffle butter glaze.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Warm Bite</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Vegetarian</span>
+          </div>
+        </div>
+
+        <!-- Item 9: Bites -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="bites">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Burnt Basque Matcha Cheesecake</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 180</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              Caramelized exterior with a gooey ceremonial Uji matcha &amp; cream center. Served with seasonal Chiang Rai berry compote.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">House Bakery</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Sweet</span>
+          </div>
+        </div>
+
+        <!-- Item 10: Cocktail -->
+        <div class="menu-item card-glow p-6 bg-nook-surface rounded-sm border border-nook-border/80 flex flex-col justify-between" data-category="cocktails">
+          <div>
+            <div class="flex justify-between items-baseline gap-4 pb-2 border-b border-nook-border/50">
+              <h3 class="font-serif text-xl font-bold text-nook-light">Smoked Pandan Old Fashioned</h3>
+              <span class="text-nook-accent font-semibold tracking-wide whitespace-nowrap">฿ 350</span>
+            </div>
+            <p class="text-xs text-nook-muted mt-3 leading-relaxed">
+              Rye whiskey, palm sugar syrup infused with slow-toasted pandan leaves, Angostura bitters, expressed orange oils.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 flex items-center gap-2">
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Bold</span>
+            <span class="text-[10px] tracking-wider uppercase px-2 py-0.5 bg-nook-card text-nook-muted rounded">Aromatic</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-12">
+        <p class="text-xs text-nook-muted">
+          ✦ Alternative milks (Oat, Almond) available for +฿25. Non-alcoholic mocktails tailored upon request.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atmosphere / Vibe Banner -->
+  <section class="py-20 px-6 bg-nook-surface border-y border-nook-border relative overflow-hidden">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="flex items-start gap-4 p-4">
+        <div class="w-12 h-12 rounded-sm bg-nook-card border border-nook-border flex items-center justify-center shrink-0 text-nook-accent">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold text-nook-light">Daylight Sanctuary</h3>
+          <p class="text-xs text-nook-muted mt-1 leading-relaxed">Natural wood textures, lush tropical foliage, and quiet alcoves perfect for reading or focused remote work.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4 p-4">
+        <div class="w-12 h-12 rounded-sm bg-nook-card border border-nook-border flex items-center justify-center shrink-0 text-nook-accent">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold text-nook-light">Analog Vinyl Warmth</h3>
+          <p class="text-xs text-nook-muted mt-1 leading-relaxed">Carefully curated selections of soul, bossa nova, and low-tempo lo-fi played through warm vintage tube audio.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4 p-4">
+        <div class="w-12 h-12 rounded-sm bg-nook-card border border-nook-border flex items-center justify-center shrink-0 text-nook-accent">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold text-nook-light">Dimmed Speakeasy Nights</h3>
+          <p class="text-xs text-nook-muted mt-1 leading-relaxed">Candle-lit tables, low murmur, and skilled mixologists who appreciate the art of a thoughtful drink.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Opening Hours & Location Section -->
+  <section id="hours" class="py-24 px-6 bg-nook-black">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+        
+        <!-- Hours & Atmosphere Card -->
+        <div class="lg:col-span-5 bg-nook-surface p-8 sm:p-10 rounded-sm border border-nook-border flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-nook-card text-nook-accent text-xs font-medium uppercase tracking-widest mb-6">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" stroke-width="1.5"/>
+                <path stroke-linecap="round" stroke-width="1.5" d="M12 6v6l4 2"/>
+              </svg>
+              Daily Service
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-nook-light mb-4">Opening Hours</h2>
+            <p class="text-nook-muted text-sm font-light leading-relaxed mb-8">
+              We open our doors every single day. Stop by early for espresso or join us as twilight settles over Chiang Mai.
+            </p>
+
+            <!-- Hours Box -->
+            <div class="space-y-4 border-y border-nook-border/70 py-6">
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-nook-light font-medium">Monday – Sunday</span>
+                <span class="text-nook-accent font-semibold font-serif text-lg">08:00 AM – 11:00 PM</span>
+              </div>
+              <div class="flex justify-between items-center text-xs text-nook-muted pt-2 border-t border-nook-border/30">
+                <span>Coffee &amp; Bakery Service</span>
+                <span>08:00 – 18:00</span>
+              </div>
+              <div class="flex justify-between items-center text-xs text-nook-muted">
+                <span>Craft Cocktail Bar &amp; Bites</span>
+                <span>17:00 – 23:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-4">
+            <div class="p-4 bg-nook-card rounded-sm border border-nook-border/60 flex items-center justify-between">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-nook-muted block">Status Right Now</span>
+                <span id="open-status" class="text-sm font-medium text-emerald-400 flex items-center gap-2 mt-0.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  Doors Open • Walk-ins Welcomed
+                </span>
+              </div>
+              <a href="#location" class="text-xs font-semibold text-nook-accent hover:underline uppercase tracking-wider">Directions →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location & Contact Section -->
+        <div id="location" class="lg:col-span-7 bg-nook-surface p-8 sm:p-10 rounded-sm border border-nook-border flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-nook-accent">Find Our Nook</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-nook-light mt-2 mb-4">Location &amp; Contact</h2>
+            <p class="text-nook-muted text-sm font-light leading-relaxed mb-8">
+              Hidden down a leafy lane in the heart of Nimman. Look for our subtle brass plaque and warm amber beacon lamp.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+              <!-- Address -->
+              <div class="p-5 bg-nook-card rounded-sm border border-nook-border/60">
+                <div class="text-nook-accent mb-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <h4 class="font-serif text-base font-bold text-nook-light mb-1">Our Address</h4>
+                <p class="text-xs text-nook-muted leading-relaxed">
+                  28/4 Nimmanhaemin Soi 9,<br>
+                  Suthep, Mueang Chiang Mai,<br>
+                  Chiang Mai 50200, Thailand
+                </p>
+              </div>
+
+              <!-- Contact & Social -->
+              <div class="p-5 bg-nook-card rounded-sm border border-nook-border/60">
+                <div class="text-nook-accent mb-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <h4 class="font-serif text-base font-bold text-nook-light mb-1">Direct Inquiries</h4>
+                <p class="text-xs text-nook-muted leading-relaxed">
+                  Tel: +66 (0) 53 892 411<br>
+                  LINE: @nookchiangmai<br>
+                  IG: @nook.chiangmai
+                </p>
+              </div>
+            </div>
+
+            <!-- Stylized Map / Directions Mockup Card -->
+            <div class="relative w-full h-44 rounded-sm overflow-hidden border border-nook-border bg-nook-card flex items-center justify-center p-6 text-center">
+              <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#d4a373_1px,transparent_1px)] [background-size:16px_16px]"></div>
+              <div class="relative z-10">
+                <span class="inline-block p-2 rounded-full bg-nook-surface border border-nook-accent text-nook-accent mb-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                  </svg>
+                </span>
+                <p class="text-xs text-nook-light font-medium">Located 3 mins walk from One Nimman &amp; MAYA Mall</p>
+                <p class="text-[11px] text-nook-muted mt-0.5">Motorbike parking available on-site; street car parking on Soi 9.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4">
+            <span class="text-xs text-nook-muted">No reservations needed for daytime coffee. Evening booth reservations recommended.</span>
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 text-xs font-semibold uppercase tracking-wider bg-nook-card border border-nook-accent text-nook-accent hover:bg-nook-accent hover:text-nook-black transition-all rounded-sm">
+              Open in Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 bg-nook-black border-t border-nook-border/40 text-xs text-nook-muted">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col items-center md:items-start">
+        <span class="font-serif text-lg tracking-widest text-nook-light font-bold">NOOK</span>
+        <span class="text-[10px] uppercase tracking-[0.2em] text-nook-muted">Cafe × Bar • Chiang Mai, Thailand</span>
+      </div>
+
+      <div class="flex items-center gap-6 uppercase tracking-wider text-[11px]">
+        <a href="#about" class="hover:text-nook-accent transition-colors">Story</a>
+        <a href="#menu" class="hover:text-nook-accent transition-colors">Menu</a>
+        <a href="#hours" class="hover:text-nook-accent transition-colors">Hours</a>
+        <a href="#location" class="hover:text-nook-accent transition-colors">Contact</a>
+      </div>
+
+      <div class="text-center md:text-right">
+        <p class="text-nook-muted">© <span id="current-year"></span> Nook Cafe x Bar. All rights reserved.</p>
+        <p class="text-[10px] text-nook-muted/60 mt-0.5">Crafted for tranquil days and spirited nights.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Internal JavaScript -->
+  <script>
+    // Set Current Year in Footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = !mobileMenu.classList.contains('hidden');
+      if (isExpanded) {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      } else {
+        mobileMenu.classList.remove('hidden');
+        hamburgerIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      }
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // Menu Tab Filter Logic
+    const filterTabs = document.querySelectorAll('.menu-tab');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Style changes
+        filterTabs.forEach(t => {
+          t.classList.remove('bg-nook-accent', 'text-nook-black', 'border-nook-accent');
+          t.classList.add('bg-nook-card', 'text-nook-muted', 'border-nook-border');
+        });
+        tab.classList.add('bg-nook-accent', 'text-nook-black', 'border-nook-accent');
+        tab.classList.remove('bg-nook-card', 'text-nook-muted', 'border-nook-border');
+
+        const filter = tab.getAttribute('data-filter');
+
+        menuItems.forEach(item => {
+          const category = item.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Dynamic Live Opening Status Indicator (Chiang Mai time: UTC+7)
+    function updateOpenStatus() {
+      const statusElement = document.getElementById('open-status');
+      if (!statusElement) return;
+
+      const now = new Date();
+      // UTC + 7 hours for Thailand
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const bkkTime = new Date(utc + (3600000 * 7));
+      const hours = bkkTime.getHours();
+
+      // Open from 8:00 AM (8) to 11:00 PM (23)
+      if (hours >= 8 && hours < 23) {
+        statusElement.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>Open Now • Welcoming Guests (Daily 8AM–11PM)</span>
+        `;
+        statusElement.className = "text-sm font-medium text-emerald-400 flex items-center gap-2 mt-0.5";
+      } else {
+        statusElement.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-nook-amber"></span>
+          <span>Currently Closed • Opens Daily at 08:00 AM</span>
+        `;
+        statusElement.className = "text-sm font-medium text-nook-amber flex items-center gap-2 mt-0.5";
+      }
+    }
+    updateOpenStatus();
+  </script>
+</body>
 </html>
