@@ -1,198 +1,209 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pikul's Kitchen - Real Thai Food</title>
+    <title>Sawasdee Cafe & Kaffe - Your Bright Spot for Thai Goodness.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;770&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        @layer base {
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                font-family: 'Playfair Display', serif;
+            }
+        }
+    </style>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['"Playfair Display"', 'serif'],
-                        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        'plus-jakarta': ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        reddish: { // Custom red shade for background
-                            '900': '#7F1D1D', // A slightly darker, richer red for the main background
-                            '800': '#991B1B' // A slightly lighter red for contrast elements
-                        },
-                        gold: { // Custom gold/yellow shade for accents
-                            '500': '#FBBF24', // Brighter gold for buttons
-                            '200': '#FEF3C7', // Lighter gold for text highlights
-                            '100': '#FFFBEB' // Even lighter for subtle accents
-                        }
+                        'cafe-yellow': '#FFFBEB', /* A gentle, sunny yellow */
+                        'cafe-orange': '#F97316', /* A vibrant orange for accents */
+                        'cafe-text': '#262626', /* Dark gray for good contrast */
                     }
                 }
             }
         }
     </script>
-    <style>
-        /* Custom styles for accessibility and specific overrides */
-        body {
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        .glassmorphism-nav {
-            background-color: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-    </style>
 </head>
-<body class="font-body bg-reddish-900 text-gold-100">
+<body class="bg-cafe-yellow text-cafe-text antialiased">
 
     <!-- Sticky Glassmorphism Navbar -->
-    <header class="glassmorphism-nav sticky top-0 z-50 py-4">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-            <a href="#hero" class="text-3xl font-display font-bold text-gold-500 hover:text-white transition-colors duration-300">Pikul's Kitchen</a>
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/30 backdrop-blur-lg border-b border-white/20 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#home" class="text-2xl md:text-3xl font-playfair font-bold text-cafe-text hover:text-cafe-orange transition-colors duration-300">Sawasdee Cafe & Kaffe</a>
 
             <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex space-x-8">
-                <a href="#about" class="text-lg font-medium text-gold-200 hover:text-white transition-colors duration-300">Our Story</a>
-                <a href="#menu" class="text-lg font-medium text-gold-200 hover:text-white transition-colors duration-300">Menu</a>
-                <a href="#cta" class="text-lg font-medium text-gold-200 hover:text-white transition-colors duration-300">Visit Us</a>
-            </nav>
-
-            <!-- Mobile Menu Button -->
-            <div class="md:hidden flex items-center">
-                <button id="mobile-menu-button" class="text-gold-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-gold-500 p-2 rounded-md transition-colors duration-300" aria-label="Toggle mobile menu" aria-expanded="false">
-                    <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                    </svg>
-                </button>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-lg font-medium text-cafe-text hover:text-cafe-orange transition-colors duration-300">Home</a>
+                <a href="#our-story" class="text-lg font-medium text-cafe-text hover:text-cafe-orange transition-colors duration-300">Our Story</a>
+                <a href="#menu" class="text-lg font-medium text-cafe-text hover:text-cafe-orange transition-colors duration-300">Menu</a>
+                <a href="#cta" class="text-lg font-medium text-cafe-text hover:text-cafe-orange transition-colors duration-300">Visit Us</a>
             </div>
-        </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-cafe-orange" aria-label="Toggle mobile menu" aria-expanded="false">
+                <svg class="w-7 h-7 text-cafe-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </nav>
 
         <!-- Mobile Menu (Hidden by default) -->
-        <nav id="mobile-menu" class="md:hidden hidden bg-reddish-800/90 py-4 absolute w-full left-0 right-0 shadow-lg">
-            <div class="flex flex-col items-center space-y-4">
-                <a href="#about" class="text-xl font-medium text-gold-200 hover:text-white transition-colors duration-300 py-2" onclick="closeMobileMenu()">Our Story</a>
-                <a href="#menu" class="text-xl font-medium text-gold-200 hover:text-white transition-colors duration-300 py-2" onclick="closeMobileMenu()">Menu</a>
-                <a href="#cta" class="text-xl font-medium text-gold-200 hover:text-white transition-colors duration-300 py-2" onclick="closeMobileMenu()">Visit Us</a>
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white/90 backdrop-blur-md shadow-lg py-4 border-t border-white/30">
+            <div class="flex flex-col space-y-4 px-6">
+                <a href="#home" class="block text-xl font-medium text-cafe-text hover:text-cafe-orange transition-colors duration-300 py-2" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Home</a>
+                <a href="#our-story" class="block text-xl font-medium text-cafe-text hover:text-cafe-orange transition-colors duration-300 py-2" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Our Story</a>
+                <a href="#menu" class="block text-xl font-medium text-cafe-text hover:text-cafe-orange transition-colors duration-300 py-2" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Menu</a>
+                <a href="#cta" class="block text-xl font-medium text-cafe-text hover:text-cafe-orange transition-colors duration-300 py-2" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Visit Us</a>
             </div>
-        </nav>
+        </div>
     </header>
 
     <main>
         <!-- Hero Section -->
-        <section id="hero" class="relative min-h-screen flex items-center justify-center text-center py-20 px-4">
-            <div class="max-w-4xl mx-auto space-y-8 animate-fade-in">
-                <h1 class="text-5xl sm:text-6xl md:text-7xl font-display font-extrabold leading-tight text-gold-500 drop-shadow-lg">
-                    Sawadee ka! Come On In to Pikul's Kitchen.
+        <section id="home" class="relative pt-32 pb-24 md:pt-48 md:pb-32 bg-cafe-yellow flex items-center justify-center text-center overflow-hidden">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-playfair font-bold leading-tight text-cafe-text">
+                    Hello from Sawasdee Cafe! <br class="hidden sm:inline"> Your Bright Spot for Thai Goodness.
                 </h1>
-                <p class="text-2xl sm:text-3xl font-body font-light text-gold-200 italic leading-relaxed">
-                    Your spot for real Thai food, made fresh daily.
+                <p class="mt-8 text-xl md:text-2xl text-cafe-text max-w-2xl mx-auto opacity-90">
+                    We're serving up warmth, happiness, and authentic Thai flavors, just for you. Come on in!
                 </p>
-                <div class="pt-8">
-                    <a href="#cta" class="inline-block bg-gold-500 text-reddish-900 px-10 py-4 rounded-full text-xl font-bold uppercase tracking-wider hover:bg-white hover:text-reddish-900 transition-all duration-300 ease-in-out shadow-lg transform hover:scale-105">
-                        Get Your Fix!
-                    </a>
+                <a href="#our-story" class="inline-block mt-12 px-8 py-4 bg-cafe-orange text-white text-lg md:text-xl font-bold rounded-full shadow-lg hover:bg-orange-600 transition-all duration-300 transform hover:-translate-y-1">
+                    Discover Our Story
+                </a>
+            </div>
+        </section>
+
+        <!-- Short Story (About Us Section) -->
+        <section id="our-story" class="py-24 md:py-32 bg-white/80 backdrop-blur-sm relative z-10">
+            <div class="container mx-auto px-6 max-w-3xl text-center">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-cafe-text mb-10">Our Story, Our Family.</h2>
+                <div class="space-y-6 text-lg md:text-xl leading-relaxed text-gray-700">
+                    <p>Hi there! I’m P'Jit, and this is Sawasdee Cafe. I’ve always dreamed of a place where friends could gather, laugh, and enjoy really good, honest Thai food. That’s why we opened our doors.</p>
+                    <p>Every morning, I pick the freshest ingredients from the local market myself. My grandma even taught me some of her best recipes! When you eat here, it’s more than just a meal; it’s like coming home. We love sharing our little piece of happiness with you. Come on in!</p>
                 </div>
             </div>
         </section>
 
-        <!-- Our Little Story (About Us) -->
-        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-reddish-800/70">
-            <div class="max-w-4xl mx-auto text-center space-y-12">
-                <h2 class="text-4xl sm:text-5xl font-display font-extrabold text-gold-500 mb-8 leading-tight">Our Little Story</h2>
-                <div class="text-xl md:text-2xl text-gold-100 leading-relaxed space-y-6">
-                    <p>Pikul started this place with a simple idea: cook like grandma. She'd spend hours in the kitchen, learning all the old family recipes. Her dream was to share those real Thai tastes with folks like you.</p>
-                    <p>Every morning, we're at the market, picking the best herbs and spices. We cook everything fresh, with lots of care. It’s like a warm meal from a friend. We hope you feel it.</p>
+        <!-- Menu & Service Descriptions -->
+        <section id="menu" class="py-24 md:py-32 bg-cafe-yellow relative z-10">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-center text-cafe-text mb-16">What's Cooking? (And Brewing!)</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                    <!-- Our Local Eats -->
+                    <div class="bg-white/70 backdrop-blur-sm p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/50">
+                        <h3 class="text-3xl font-playfair font-bold text-cafe-text mb-6">Our Local Eats</h3>
+                        <ul class="space-y-6">
+                            <li>
+                                <h4 class="text-xl font-bold text-cafe-orange mb-1">Pad Krapow Gai (Chicken Basil Stir-fry)</h4>
+                                <p class="text-gray-700 leading-relaxed">Our all-time favorite! Spicy minced chicken, fresh basil, and a fried egg on top. Just like mom used to make. So satisfying. <span class="font-bold text-cafe-text">THB 80.</span></p>
+                            </li>
+                            <li>
+                                <h4 class="text-xl font-bold text-cafe-orange mb-1">Tom Yum Goong (Spicy Shrimp Soup)</h4>
+                                <p class="text-gray-700 leading-relaxed">The real deal. Zesty, spicy, and packed with fresh shrimp and herbs. A comforting classic. <span class="font-bold text-cafe-text">THB 120.</span></p>
+                            </li>
+                            <li>
+                                <h4 class="text-xl font-bold text-cafe-orange mb-1">Khao Soi (Northern Thai Curry Noodles)</h4>
+                                <p class="text-gray-700 leading-relaxed">Rich, creamy, and full of flavor. Our secret recipe with tender chicken and crispy noodles. A true Chiang Mai treat. <span class="font-bold text-cafe-text">THB 95.</span></p>
+                            </li>
+                            <li>
+                                <h4 class="text-xl font-bold text-cafe-orange mb-1">Mango Sticky Rice (Seasonal)</h4>
+                                <p class="text-gray-700 leading-relaxed">A sweet treat when mangoes are ripe! Fresh, sweet mango with fragrant sticky rice and coconut milk. A perfect ending. <span class="font-bold text-cafe-text">THB 75.</span></p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Thirsty? We've Got You! -->
+                    <div class="bg-white/70 backdrop-blur-sm p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/50">
+                        <h3 class="text-3xl font-playfair font-bold text-cafe-text mb-6">Thirsty? We've Got You!</h3>
+                        <ul class="space-y-6">
+                            <li>
+                                <h4 class="text-xl font-bold text-cafe-orange mb-1">Thai Iced Tea (Cha Yen)</h4>
+                                <p class="text-gray-700 leading-relaxed">Our famous orange brew! Sweet, creamy, and so refreshing on a hot day. You’ll want another. <span class="font-bold text-cafe-text">THB 50.</span></p>
+                            </li>
+                            <li>
+                                <h4 class="text-xl font-bold text-cafe-orange mb-1">Local Brewed Coffee</h4>
+                                <p class="text-gray-700 leading-relaxed">Strong, rich, and perfect for a morning kick or an afternoon treat. Hot or iced. We brew it fresh. <span class="font-bold text-cafe-text">THB 60.</span></p>
+                            </li>
+                            <li>
+                                <h4 class="text-xl font-bold text-cafe-orange mb-1">Fresh Coconut Water</h4>
+                                <p class="text-gray-700 leading-relaxed">Straight from the coconut! Pure, sweet, and incredibly hydrating. <span class="font-bold text-cafe-text">THB 45.</span></p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- A Little Something Extra -->
+                    <div class="bg-white/70 backdrop-blur-sm p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/50">
+                        <h3 class="text-3xl font-playfair font-bold text-cafe-text mb-6">A Little Something Extra:</h3>
+                        <ul class="space-y-6">
+                            <li>
+                                <h4 class="text-xl font-bold text-cafe-orange mb-1">Local Handicrafts</h4>
+                                <p class="text-gray-700 leading-relaxed">Take a piece of Thailand home! We have a small corner with beautiful items made by local artists. Think handmade bags, small souvenirs. Great gifts! Prices vary, starting from <span class="font-bold text-cafe-text">THB 150.</span></p>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- A Taste of What We Make (Menu/Service Descriptions) -->
-        <section id="menu" class="py-20 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-6xl mx-auto text-center space-y-16">
-                <h2 class="text-4xl sm:text-5xl font-display font-extrabold text-gold-500 mb-12 leading-tight">A Taste of What We Make</h2>
-
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
-                    <!-- Our Pad Thai Gai -->
-                    <div class="bg-reddish-800 rounded-xl p-8 space-y-4 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-2">
-                        <h3 class="text-3xl font-display font-semibold text-gold-500">Our Pad Thai Gai</h3>
-                        <p class="text-lg text-gold-200 leading-relaxed">Noodles, chicken, fresh veggies, and our special sauce. Topped with peanuts. A real crowd-pleaser every time.</p>
-                        <p class="text-2xl font-bold text-gold-500">Only 90 THB</p>
-                    </div>
-
-                    <!-- Tom Yum Goong -->
-                    <div class="bg-reddish-800 rounded-xl p-8 space-y-4 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-2">
-                        <h3 class="text-3xl font-display font-semibold text-gold-500">Tom Yum Goong</h3>
-                        <p class="text-lg text-gold-200 leading-relaxed">This soup is spicy, tangy, and so refreshing! Lots of plump shrimp, mushrooms, and fragrant lemongrass. Perfect for a kick.</p>
-                        <p class="text-2xl font-bold text-gold-500">120 THB</p>
-                    </div>
-
-                    <!-- Green Curry with Chicken -->
-                    <div class="bg-reddish-800 rounded-xl p-8 space-y-4 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-2">
-                        <h3 class="text-3xl font-display font-semibold text-gold-500">Green Curry with Chicken</h3>
-                        <p class="text-lg text-gold-200 leading-relaxed">Creamy coconut milk, tender chicken, bamboo shoots, and a punch of green chili. So comforting. Comes with rice.</p>
-                        <p class="text-2xl font-bold text-gold-500">110 THB</p>
-                    </div>
-
-                    <!-- Mango Sticky Rice -->
-                    <div class="bg-reddish-800 rounded-xl p-8 space-y-4 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-2">
-                        <h3 class="text-3xl font-display font-semibold text-gold-500">Mango Sticky Rice</h3>
-                        <p class="text-lg text-gold-200 leading-relaxed">Seasonal, ripe mango slices with warm, sweet sticky rice. Drizzled with fresh coconut cream. A happy ending to any meal!</p>
-                        <p class="text-2xl font-bold text-gold-500">80 THB</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- What To Do Next (Call-to-Action) -->
-        <section id="cta" class="py-20 px-4 sm:px-6 lg:px-8 bg-reddish-800/70">
-            <div class="max-w-4xl mx-auto text-center space-y-12">
-                <h2 class="text-4xl sm:text-5xl font-display font-extrabold text-gold-500 leading-tight">Hungry yet? Stop by and say hello!</h2>
-                <p class="text-xl md:text-2xl font-light italic text-gold-200 leading-relaxed">We're ready to cook for you.</p>
-
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-6 pt-8">
-                    <a href="#" class="inline-flex items-center justify-center bg-gold-500 text-reddish-900 px-8 py-4 rounded-full text-xl font-bold uppercase tracking-wider hover:bg-white hover:text-reddish-900 transition-all duration-300 ease-in-out shadow-lg transform hover:scale-105">
-                        <span class="mr-3 text-2xl">👉</span> See Our Full Menu (Your taste buds will thank you!)
+        <!-- Call-to-Action (CTA) Section -->
+        <section id="cta" class="py-24 md:py-32 bg-white/80 backdrop-blur-sm relative z-10 text-center">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-cafe-text mb-12">Ready for some good food and a friendly smile?</h2>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="#" class="inline-flex items-center justify-center px-8 py-4 bg-cafe-orange text-white text-lg md:text-xl font-bold rounded-full shadow-lg hover:bg-orange-600 transition-all duration-300 transform hover:-translate-y-1">
+                        Come Visit Us!
                     </a>
-                    <a href="#" class="inline-flex items-center justify-center bg-gold-500 text-reddish-900 px-8 py-4 rounded-full text-xl font-bold uppercase tracking-wider hover:bg-white hover:text-reddish-900 transition-all duration-300 ease-in-out shadow-lg transform hover:scale-105">
-                        <span class="mr-3 text-2xl">👉</span> Or, Order for Pickup!
+                    <a href="#menu" class="inline-flex items-center justify-center px-8 py-4 bg-gray-700 text-white text-lg md:text-xl font-bold rounded-full shadow-lg hover:bg-gray-800 transition-all duration-300 transform hover:-translate-y-1">
+                        See Our Full Menu!
+                    </a>
+                    <a href="#" class="inline-flex items-center justify-center px-8 py-4 bg-gray-500 text-white text-lg md:text-xl font-bold rounded-full shadow-lg hover:bg-gray-600 transition-all duration-300 transform hover:-translate-y-1">
+                        Send Us a Message!
                     </a>
                 </div>
+                <p class="mt-12 text-xl md:text-2xl text-cafe-text opacity-90">How does that feel? Bright, friendly, and ready for our sunny new website!</p>
             </div>
         </section>
     </main>
 
-    <!-- Footer (Optional, but good practice) -->
-    <footer class="py-10 bg-reddish-900 text-center text-gold-200 text-lg">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p>&copy; 2023 Pikul's Kitchen. All rights reserved.</p>
-        </div>
+    <footer class="py-12 bg-cafe-yellow text-center text-gray-700 text-lg">
+        <p>&copy; 2023 Sawasdee Cafe & Kaffe. All rights reserved.</p>
+        <p class="mt-2 text-sm">Crafted with warmth and happiness.</p>
     </footer>
 
     <script>
-        // Mobile Menu Toggle Logic
         document.addEventListener('DOMContentLoaded', () => {
-            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
             const mobileMenu = document.getElementById('mobile-menu');
-            const navLinks = mobileMenu.querySelectorAll('a');
 
-            // Function to close the menu
-            window.closeMobileMenu = () => { // Make it global for inline onclick
-                mobileMenu.classList.add('hidden');
-                menuButton.setAttribute('aria-expanded', 'false');
-            };
-
-            menuButton.addEventListener('click', () => {
-                const expanded = menuButton.getAttribute('aria-expanded') === 'true' || false;
-                menuButton.setAttribute('aria-expanded', !expanded);
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
                 mobileMenu.classList.toggle('hidden');
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
             });
 
-            // Close menu when a link is clicked (for smooth scrolling to sections)
-            navLinks.forEach(link => {
-                link.addEventListener('click', closeMobileMenu);
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                });
             });
         });
     </script>
