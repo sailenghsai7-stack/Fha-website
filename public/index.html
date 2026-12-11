@@ -6,255 +6,228 @@
     <title>Nook Cafe x Bar - Chiang Mai</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enforce dark mode for this site
+            theme: {
+                extend: {
+                    colors: {
+                        amber: {
+                            50: '#fffdf5',
+                            100: '#fffbe0',
+                            200: '#fff3bf',
+                            300: '#ffe699',
+                            400: '#ffd973',
+                            500: '#ffcc4d', // Primary Nook accent color
+                            600: '#e6b845',
+                            700: '#cc9933',
+                            800: '#b37d22',
+                            900: '#996611',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', 'sans-serif'], // Modern system font stack
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* Define custom keyframe animations for a modern touch */
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        /* Apply animations using Tailwind's arbitrary values or JIT features */
-        .animate-fade-in-down {
-            animation: fadeInDown 1s ease-out forwards;
-        }
-        .animate-fade-in-up {
-            animation: fadeInUp 1s ease-out forwards;
-            animation-delay: 0.3s; /* Delay for sub-headline */
-        }
-        .animate-fade-in {
-            animation: fadeIn 1s ease-out forwards;
-            animation-delay: 0.6s; /* Delay for button */
-        }
-        
-        /* Ensure base dark theme styles */
-        body {
-            @apply bg-gray-900 text-gray-100 font-sans;
+        /* Optional: Custom style for hero background. You can replace the background-color with an image. */
+        .hero-background {
+            background-color: #1a202c; /* Fallback for no image, matches bg-gray-900 */
+            /* Example with image: background-image: url('https://source.unsplash.com/random/1600x900/?cafe,bar,chiangmai'); */
+            background-size: cover;
+            background-position: center;
         }
     </style>
 </head>
-<body class="bg-gray-900 text-gray-100 font-sans">
+<body class="bg-gray-900 text-gray-100 font-sans antialiased">
 
-    <!-- Header / Navigation -->
-    <header class="bg-gray-950 text-gray-100 py-4 px-4 sm:px-6 lg:px-8 shadow-lg z-20 sticky top-0">
-        <nav class="container mx-auto flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold tracking-wider text-yellow-500 hover:text-yellow-400 transition duration-300">Nook</a>
-            <div class="space-x-4">
-                <a href="#menu" class="hover:text-yellow-500 transition duration-300">Menu</a>
-                <a href="#about" class="hover:text-yellow-500 transition duration-300">About</a>
-                <a href="#contact" class="hover:text-yellow-500 transition duration-300">Contact</a>
+    <!-- Navigation -->
+    <nav class="bg-gray-800 p-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-amber-500">Nook Cafe x Bar</a>
+            <div class="space-x-6 hidden md:block">
+                <a href="#home" class="hover:text-amber-400 transition-colors duration-200">Home</a>
+                <a href="#menu" class="hover:text-amber-400 transition-colors duration-200">Menu</a>
+                <a href="#about" class="hover:text-amber-400 transition-colors duration-200">About</a>
+                <a href="#contact" class="hover:text-amber-400 transition-colors duration-200">Contact</a>
             </div>
-        </nav>
-    </header>
+            <!-- Mobile Menu Toggle (optional, for a complete responsive solution, but for single file simple nav this is omitted) -->
+        </div>
+    </nav>
 
     <!-- Hero Section -->
-    <section class="relative h-screen bg-cover bg-center flex items-center justify-center text-center p-4"
-        style="background-image: url('https://images.unsplash.com/photo-1517267152643-455b89a3f2b4?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
-        <!-- Overlay for better text readability -->
-        <div class="absolute inset-0 bg-black opacity-60"></div>
+    <section id="home" class="relative hero-background min-h-screen flex items-center justify-center text-center p-8">
+        <div class="absolute inset-0 bg-black opacity-70"></div>
         <div class="relative z-10 max-w-4xl mx-auto">
-            <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-4 tracking-tight animate-fade-in-down">
+            <h1 class="text-5xl md:text-7xl font-bold text-amber-500 mb-6 leading-tight">
                 Welcome to Nook Cafe x Bar
             </h1>
-            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-2xl mx-auto animate-fade-in-up">
-                Your cozy escape in the heart of beautiful Chiang Mai.
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Your cozy escape in the heart of Chiang Mai, serving exquisite coffee and craft cocktails.
             </p>
-            <a href="#menu" class="inline-block bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg transition duration-300 transform hover:scale-105 animate-fade-in">
+            <a href="#menu" class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
                 View Menu
             </a>
         </div>
     </section>
 
-    <!-- Featured Menu Section -->
-    <section id="menu" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900">
-        <div class="container mx-auto max-w-6xl">
-            <h2 class="text-4xl font-extrabold text-center text-white mb-12">Our Signature Menu</h2>
+    <main>
+        <!-- Menu Section -->
+        <section id="menu" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-amber-500 text-center mb-12">Our Offerings</h2>
 
-            <!-- Coffee Menu -->
-            <div class="mb-16">
-                <h3 class="text-3xl font-bold text-center text-yellow-500 mb-8">Coffee Selection</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Coffee Item 1 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Espresso</h4>
-                        <p class="text-gray-400 mb-4">Rich, dark, and aromatic shot.</p>
-                        <span class="text-yellow-500 font-bold text-xl">80 THB</span>
+                <div class="mb-16">
+                    <h3 class="text-3xl font-semibold text-amber-400 mb-8 text-center">Coffee</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Coffee Item 1 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Espresso</h4>
+                            <p class="text-lg text-gray-300">A strong, aromatic shot of pure coffee essence.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">80 THB</span>
+                        </div>
+                        <!-- Coffee Item 2 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Americano</h4>
+                            <p class="text-lg text-gray-300">Bold espresso diluted with hot water, served black.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">90 THB</span>
+                        </div>
+                        <!-- Coffee Item 3 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Latte</h4>
+                            <p class="text-lg text-gray-300">Creamy espresso with steamed milk and a thin layer of foam.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">110 THB</span>
+                        </div>
+                        <!-- Coffee Item 4 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Cappuccino</h4>
+                            <p class="text-lg text-gray-300">Equal parts espresso, steamed milk, and rich foamed milk.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">110 THB</span>
+                        </div>
+                        <!-- Coffee Item 5 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Mocha</h4>
+                            <p class="text-lg text-gray-300">A delightful blend of premium chocolate, espresso, and steamed milk.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">120 THB</span>
+                        </div>
+                        <!-- Coffee Item 6 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Cold Brew</h4>
+                            <p class="text-lg text-gray-300">Smooth, low-acid coffee steeped for hours, served chilled.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">130 THB</span>
+                        </div>
                     </div>
-                    <!-- Coffee Item 2 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Americano</h4>
-                        <p class="text-gray-400 mb-4">Diluted espresso for a smooth, refreshing cup.</p>
-                        <span class="text-yellow-500 font-bold text-xl">90 THB</span>
-                    </div>
-                    <!-- Coffee Item 3 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Latte</h4>
-                        <p class="text-gray-400 mb-4">Espresso with steamed milk and a thin layer of foam.</p>
-                        <span class="text-yellow-500 font-bold text-xl">110 THB</span>
-                    </div>
-                    <!-- Coffee Item 4 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Cappuccino</h4>
-                        <p class="text-gray-400 mb-4">Equal parts espresso, steamed milk, and foamed milk.</p>
-                        <span class="text-yellow-500 font-bold text-xl">110 THB</span>
-                    </div>
-                    <!-- Coffee Item 5 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Mocha</h4>
-                        <p class="text-gray-400 mb-4">Chocolate, espresso, and steamed milk, a sweet treat.</p>
-                        <span class="text-yellow-500 font-bold text-xl">120 THB</span>
-                    </div>
-                    <!-- Coffee Item 6 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Cold Brew</h4>
-                        <p class="text-gray-400 mb-4">Smooth, low-acid coffee steeped for hours.</p>
-                        <span class="text-yellow-500 font-bold text-xl">130 THB</span>
+                </div>
+
+                <div>
+                    <h3 class="text-3xl font-semibold text-amber-400 mb-8 text-center">Cocktails</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Cocktail Item 1 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Old Fashioned</h4>
+                            <p class="text-lg text-gray-300">Classic whisky cocktail with bitters, sugar, and an orange twist.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">280 THB</span>
+                        </div>
+                        <!-- Cocktail Item 2 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Margarita</h4>
+                            <p class="text-lg text-gray-300">Tequila, triple sec, and fresh lime juice, served with a salted rim.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">260 THB</span>
+                        </div>
+                        <!-- Cocktail Item 3 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Mojito</h4>
+                            <p class="text-lg text-gray-300">Refreshing mix of rum, muddled lime, fresh mint, and soda water.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">250 THB</span>
+                        </div>
+                        <!-- Cocktail Item 4 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Gin & Tonic</h4>
+                            <p class="text-lg text-gray-300">Crisp gin paired with premium tonic water and a slice of lime.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">240 THB</span>
+                        </div>
+                        <!-- Cocktail Item 5 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Espresso Martini</h4>
+                            <p class="text-lg text-gray-300">A stimulating blend of vodka, coffee liqueur, and freshly brewed espresso.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">270 THB</span>
+                        </div>
+                        <!-- Cocktail Item 6 -->
+                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
+                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Nook Special</h4>
+                            <p class="text-lg text-gray-300">Our signature creation, a secret blend of exotic flavors crafted just for you.</p>
+                            <span class="text-xl font-bold text-gray-200 mt-3 block">300 THB</span>
+                        </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Cocktail Menu -->
+        <!-- About & Hours Section -->
+        <section id="about" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-amber-500 text-center mb-12">About Nook Cafe x Bar</h2>
+                <div class="max-w-3xl mx-auto text-center">
+                    <p class="text-lg text-gray-300 leading-relaxed mb-8">
+                        Nestled in a quiet corner of Chiang Mai, Nook Cafe x Bar is designed to be your serene escape.
+                        We pride ourselves on a cozy atmosphere where you can unwind with a perfectly brewed coffee
+                        during the day or enjoy expertly crafted cocktails as the evening sets in. Our space is
+                        thoughtfully designed to offer comfort and charm, making it an ideal spot for catching up
+                        with friends, diving into a good book, or simply enjoying a moment of peace.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed mb-8">
+                        Experience the warmth of Thai hospitality combined with a modern, relaxed ambiance.
+                        Every detail, from our carefully selected beans to our premium spirits, is chosen to ensure a memorable visit.
+                    </p>
+
+                    <div class="mt-12 p-8 bg-gray-900 rounded-lg shadow-xl border border-gray-700">
+                        <h3 class="text-3xl font-semibold text-amber-500 mb-4">Opening Hours</h3>
+                        <p class="text-2xl text-gray-200">Daily: <span class="font-bold">8:00 AM - 11:00 PM</span></p>
+                        <p class="text-md text-gray-400 mt-2">Come for the coffee, stay for the cocktails.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer - Location & Contact -->
+    <footer id="contact" class="bg-gray-900 py-16 border-t border-gray-800">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <!-- Location Column -->
             <div>
-                <h3 class="text-3xl font-bold text-center text-yellow-500 mb-8">Craft Cocktails</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Cocktail Item 1 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Mojito</h4>
-                        <p class="text-gray-400 mb-4">Refreshing mix of rum, mint, lime, sugar, and soda.</p>
-                        <span class="text-yellow-500 font-bold text-xl">250 THB</span>
-                    </div>
-                    <!-- Cocktail Item 2 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Margarita</h4>
-                        <p class="text-gray-400 mb-4">Classic blend of tequila, triple sec, and lime juice.</p>
-                        <span class="text-yellow-500 font-bold text-xl">260 THB</span>
-                    </div>
-                    <!-- Cocktail Item 3 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Old Fashioned</h4>
-                        <p class="text-gray-400 mb-4">Whiskey, bitters, sugar, and a twist of citrus rind.</p>
-                        <span class="text-yellow-500 font-bold text-xl">280 THB</span>
-                    </div>
-                    <!-- Cocktail Item 4 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Espresso Martini</h4>
-                        <p class="text-gray-400 mb-4">Vodka, coffee liqueur, and fresh espresso.</p>
-                        <span class="text-yellow-500 font-bold text-xl">270 THB</span>
-                    </div>
-                    <!-- Cocktail Item 5 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Chiang Mai Sling</h4>
-                        <p class="text-gray-400 mb-4">Our unique local fruit and spirit concoction.</p>
-                        <span class="text-yellow-500 font-bold text-xl">290 THB</span>
-                    </div>
-                    <!-- Cocktail Item 6 -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
-                        <h4 class="text-2xl font-semibold text-white mb-2">Gin Basil Smash</h4>
-                        <p class="text-gray-400 mb-4">Gin, fresh basil, lime juice, and simple syrup.</p>
-                        <span class="text-yellow-500 font-bold text-xl">270 THB</span>
-                    </div>
-                </div>
+                <h3 class="text-2xl font-semibold text-amber-500 mb-4">Our Location</h3>
+                <p class="text-gray-300 text-lg">
+                    123 Nook Rd, Suthep,<br>
+                    Mueang Chiang Mai District,<br>
+                    Chiang Mai 50200, Thailand
+                </p>
+                <a href="https://maps.app.goo.gl/YourActualGoogleMapsLink" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 transition-colors duration-200 mt-3 inline-block">
+                    Get Directions &rarr;
+                </a>
             </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-950">
-        <div class="container mx-auto max-w-4xl text-center">
-            <h2 class="text-4xl font-extrabold text-white mb-8">Our Story at Nook</h2>
-            <p class="text-lg text-gray-300 leading-relaxed mb-8">
-                Nestled in a quiet corner of Chiang Mai, Nook Cafe x Bar is more than just a place for coffee or cocktails – it's an experience. We've crafted a space where modern design meets the warmth of traditional Thai hospitality. Our passion is to provide a cozy, inviting atmosphere where you can unwind, connect, and savor moments, whether you're starting your day with a perfect espresso or ending it with a handcrafted cocktail.
-            </p>
-            <p class="text-lg text-gray-300 leading-relaxed mb-8">
-                From meticulously sourced local coffee beans to premium spirits, every ingredient is chosen with care. We believe in quality, comfort, and creating a little "nook" where everyone feels at home.
-            </p>
-            <div class="bg-gray-800 p-6 rounded-lg inline-block shadow-md">
-                <h3 class="text-2xl font-bold text-yellow-500 mb-2">Opening Hours</h3>
-                <p class="text-white text-xl">Daily: <span class="font-semibold">8:00 AM - 11:00 PM</span></p>
+            <!-- Contact Column -->
+            <div>
+                <h3 class="text-2xl font-semibold text-amber-500 mb-4">Contact Us</h3>
+                <p class="text-gray-300 text-lg mb-2">Phone: <a href="tel:+66812345678" class="hover:text-amber-300 transition-colors duration-200">+66 81 234 5678</a></p>
+                <p class="text-gray-300 text-lg mb-2">Email: <a href="mailto:info@nookcafe.com" class="hover:text-amber-300 transition-colors duration-200">info@nookcafe.com</a></p>
             </div>
-        </div>
-    </section>
 
-    <!-- Location & Contact Section -->
-    <section id="contact" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900">
-        <div class="container mx-auto max-w-4xl">
-            <h2 class="text-4xl font-extrabold text-center text-white mb-12">Find Us & Get in Touch</h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-                <!-- Location Details -->
-                <div class="text-center md:text-left">
-                    <h3 class="text-3xl font-bold text-yellow-500 mb-4">Our Location</h3>
-                    <p class="text-gray-300 text-lg mb-2">
-                        123 Coffee Street, Old City,
-                    </p>
-                    <p class="text-gray-300 text-lg mb-4">
-                        Chiang Mai 50200, Thailand
-                    </p>
-                    <a href="https://maps.app.goo.gl/YourActualMapLinkHere" target="_blank"
-                       class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full text-lg shadow-lg transition duration-300 transform hover:scale-105">
-                        View on Google Maps
-                    </a>
+            <!-- Social Column -->
+            <div>
+                <h3 class="text-2xl font-semibold text-amber-500 mb-4">Follow Us</h3>
+                <div class="flex justify-center md:justify-start space-x-6">
+                    <a href="#" class="text-gray-300 hover:text-amber-400 transition-colors duration-200 text-lg">Facebook</a>
+                    <a href="#" class="text-gray-300 hover:text-amber-400 transition-colors duration-200 text-lg">Instagram</a>
+                    <a href="#" class="text-gray-300 hover:text-amber-400 transition-colors duration-200 text-lg">Line</a>
                 </div>
-
-                <!-- Contact Details -->
-                <div class="text-center md:text-right">
-                    <h3 class="text-3xl font-bold text-yellow-500 mb-4">Contact Us</h3>
-                    <p class="text-gray-300 text-lg mb-2">
-                        Phone: <a href="tel:+66123456789" class="text-yellow-400 hover:underline">+66 123 456 789</a>
-                    </p>
-                    <p class="text-gray-300 text-lg mb-4">
-                        Email: <a href="mailto:info@nookcafe.com" class="text-yellow-400 hover:underline">info@nookcafe.com</a>
-                    </p>
-                    <div class="flex justify-center md:justify-end space-x-6 mt-6">
-                        <!-- Social Media Icons (placeholders) -->
-                        <a href="https://facebook.com/nookcafebar" target="_blank" aria-label="Facebook" class="text-gray-400 hover:text-yellow-500 transition duration-300">
-                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-                                <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
-                            </svg>
-                        </a>
-                        <a href="https://instagram.com/nookcafebar" target="_blank" aria-label="Instagram" class="text-gray-400 hover:text-yellow-500 transition duration-300">
-                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-                                <path fill-rule="evenodd" d="M12 0C8.74 0 8.333.014 7.053.072 5.775.132 4.965.337 4.24.655c-.79.336-1.464.846-2.013 1.396-.549.55-.855 1.224-1.192 2.013-.318.725-.523 1.535-.582 2.813-.06.778-.06.843-.06 2.02v.42c0 3.39 0 3.454.06 4.232.059 1.28.264 2.09.582 2.815.336.79.846 1.465 1.396 2.014.549.549 1.224.855 2.013 1.192.725.318 1.535.523 2.813.582.778.06 1.879.06 2.02.06h.42c3.39 0 3.454 0 4.232-.06 1.28-.059 2.09-.264 2.815-.582.79-.336 1.465-.846 2.014-1.396.549-.549.855-1.224 1.192-2.013.318-.725.523-1.535.582-2.813.06-.778.06-1.879.06-2.02v-.42c0-3.39 0-3.454-.06-4.232-.059-1.28-.264-2.09-.582-2.815-.336-.79-.846-1.465-1.396-2.014C20.65 2.02 19.976 1.714 19.187 1.396c-.725-.318-1.535-.523-2.813-.582C15.55 0 14.449 0 12 0zm0 2.16c3.2 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.42.42.18.749.397 1.067.716.319.319.536.648.716 1.067.171.422.361 1.057.42 2.227.055 1.265.071 1.65.071 4.85s-.016 3.585-.071 4.85c-.059 1.17-.249 1.805-.42 2.227-.18.42-.397.749-.716 1.067-.319.319-.648.536-1.067.716-.422.171-1.057.361-2.227.42-1.265.055-1.65.071-4.85.071s-3.585-.016-4.85-.071c-1.17-.059-1.805-.249-2.227-.42-.42-.18-.749-.397-1.067-.716-.319-.319-.536-.648-.716-1.067-.171-.422-.361-1.057-.42-2.227-.055-1.265-.071-1.65-.071-4.85s.016-3.585.071-4.85c.059-1.17.249-1.805.42-2.227.18-.42.397-.749.716-1.067.319-.319.648-.536 1.067-.716.422-.171 1.057-.361 2.227-.42C8.415 2.16 8.79 2.16 12 2.16zm0 3.635c-2.476 0-4.479 2.003-4.479 4.479s2.003 4.479 4.479 4.479 4.479-2.003 4.479-4.479-2.003-4.479-4.479-4.479zM12 14c-1.105 0-2-.895-2-2s.895-2 2-2 2 .895 2 2-.895 2-2 2zm5.721-7.408c-.183-.182-.416-.273-.703-.273-.287 0-.52.091-.703.273-.183.182-.274.416-.274.704 0 .287.091.52.274.703.183.183.416.274.703.274.287 0 .52-.091.703-.274.183-.182.274-.416.274-.703 0-.288-.091-.52-.274-.704z" clip-rule="evenodd" />
-                            </svg>
-                        </a>
-                    </div>
-                </div>
+                <p class="text-gray-500 text-sm mt-8">&copy; 2023 Nook Cafe x Bar. All rights reserved.</p>
             </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-950 text-gray-400 py-8 px-4 sm:px-6 lg:px-8 text-center text-sm">
-        <div class="container mx-auto">
-            <p>&copy; <span id="current-year"></span> Nook Cafe x Bar. All rights reserved.</p>
-            <p>Crafted with <span class="text-red-500">&hearts;</span> in Chiang Mai.</p>
         </div>
     </footer>
-    <script>
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
+
 </body>
 </html>
