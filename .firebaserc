@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "fha-ai-website"
+  },
+  "targets": {
+    "fha-ai-website": {
+      "hosting": {
+        "nook": [
+          "nookcafexbar"
+        ]
+      }
+    }
+  }
+}
