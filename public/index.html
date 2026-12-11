@@ -3,50 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nook Cafe x Bar - Your Cozy Spot in Nimman, Chiang Mai</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
-    
-    <!-- Google Fonts -->
+    <title>Pikul's Kitchen - Real Thai Food</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;770&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Tailwind CSS Configuration for custom fonts and colors -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        playfair: ['"Playfair Display"', 'serif'],
-                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Playfair Display"', 'serif'],
+                        body: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        nookBrown: {
-                            50: '#fdf8f6',
-                            100: '#f2e8e3',
-                            200: '#eaddd7',
-                            300: '#e0cec7',
-                            400: '#d7c0bb',
-                            500: '#c7aeac', 
-                            600: '#b19793',
-                            700: '#947a75',
-                            800: '#735a54',
-                            900: '#4e3e3b',
+                        reddish: { // Custom red shade for background
+                            '900': '#7F1D1D', // A slightly darker, richer red for the main background
+                            '800': '#991B1B' // A slightly lighter red for contrast elements
                         },
-                        nookGray: { 
-                            50: '#fafafa',
-                            100: '#f5f5f5',
-                            200: '#e5e5e5',
-                            300: '#d4d4d4',
-                            400: '#a3a3a3',
-                            500: '#737373',
-                            600: '#525252',
-                            700: '#404040',
-                            800: '#262626',
-                            900: '#171717',
+                        gold: { // Custom gold/yellow shade for accents
+                            '500': '#FBBF24', // Brighter gold for buttons
+                            '200': '#FEF3C7', // Lighter gold for text highlights
+                            '100': '#FFFBEB' // Even lighter for subtle accents
                         }
                     }
                 }
@@ -54,179 +32,169 @@
         }
     </script>
     <style>
-        /* Custom styles for glassmorphism effect and subtle scrollbar hiding */
-        .glassmorphism {
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px); /* Safari support */
-            background-color: rgba(255, 255, 255, 0.3); /* White with opacity */
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border for definition */
-        }
-        /* Optional: Hide scrollbar for a cleaner look, while keeping functionality */
+        /* Custom styles for accessibility and specific overrides */
         body {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-        body::-webkit-scrollbar {
-            display: none;  /* Chrome, Safari, Opera */
+        .glassmorphism-nav {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
     </style>
 </head>
-<body class="font-jakarta text-nookGray-700 bg-nookGray-50 antialiased leading-relaxed">
+<body class="font-body bg-reddish-900 text-gold-100">
 
-    <!-- Navbar -->
-    <nav class="fixed top-0 left-0 right-0 z-50 glassmorphism shadow-sm">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="#home" class="text-2xl md:text-3xl font-playfair font-bold text-nookBrown-800 hover:text-nookBrown-900 transition-colors duration-300">Nook Cafe x Bar</a>
-            
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex space-x-8">
-                <a href="#home" class="text-nookBrown-700 hover:text-nookBrown-900 font-semibold transition-colors duration-300">Home</a>
-                <a href="#about" class="text-nookBrown-700 hover:text-nookBrown-900 font-semibold transition-colors duration-300">Our Story</a>
-                <a href="#menu" class="text-nookBrown-700 hover:text-nookBrown-900 font-semibold transition-colors duration-300">Menu</a>
-                <a href="#contact" class="text-nookBrown-700 hover:text-nookBrown-900 font-semibold transition-colors duration-300">Visit Us</a>
-            </div>
+    <!-- Sticky Glassmorphism Navbar -->
+    <header class="glassmorphism-nav sticky top-0 z-50 py-4">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <a href="#hero" class="text-3xl font-display font-bold text-gold-500 hover:text-white transition-colors duration-300">Pikul's Kitchen</a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="text-lg font-medium text-gold-200 hover:text-white transition-colors duration-300">Our Story</a>
+                <a href="#menu" class="text-lg font-medium text-gold-200 hover:text-white transition-colors duration-300">Menu</a>
+                <a href="#cta" class="text-lg font-medium text-gold-200 hover:text-white transition-colors duration-300">Visit Us</a>
+            </nav>
 
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="md:hidden p-2 text-nookBrown-700 hover:text-nookBrown-900 focus:outline-none focus:ring-2 focus:ring-nookBrown-500 rounded-md transition-colors duration-300" aria-label="Toggle mobile menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-button" class="text-gold-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-gold-500 p-2 rounded-md transition-colors duration-300" aria-label="Toggle mobile menu" aria-expanded="false">
+                    <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
 
-        <!-- Mobile Menu (hidden by default) -->
-        <div id="mobile-menu" class="md:hidden hidden bg-nookBrown-50/90 py-4 border-t border-nookBrown-100">
-            <nav class="flex flex-col items-center space-y-4">
-                <a href="#home" class="block text-nookBrown-800 hover:text-nookBrown-900 font-semibold text-lg transition-colors duration-300 py-2" onclick="document.getElementById('mobile-menu').classList.add('hidden');">Home</a>
-                <a href="#about" class="block text-nookBrown-800 hover:text-nookBrown-900 font-semibold text-lg transition-colors duration-300 py-2" onclick="document.getElementById('mobile-menu').classList.add('hidden');">Our Story</a>
-                <a href="#menu" class="block text-nookBrown-800 hover:text-nookBrown-900 font-semibold text-lg transition-colors duration-300 py-2" onclick="document.getElementById('mobile-menu').classList.add('hidden');">Menu</a>
-                <a href="#contact" class="block text-nookBrown-800 hover:text-nookBrown-900 font-semibold text-lg transition-colors duration-300 py-2" onclick="document.getElementById('mobile-menu').classList.add('hidden');">Visit Us</a>
-            </nav>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header id="home" class="relative bg-nookBrown-200 min-h-screen flex items-center justify-center text-center overflow-hidden pt-24 md:pt-0">
-        <!-- Background image with a subtle grayscale and overlay for an editorial, cozy feel -->
-        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://source.unsplash.com/random/1920x1080/?cafe,coffee,bar,interior,chiangmai');"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-nookGray-50 via-nookGray-50/50 to-transparent"></div>
-        
-        <div class="relative z-10 p-8 max-w-3xl mx-auto bg-white/60 backdrop-blur-sm rounded-lg shadow-xl text-nookBrown-900">
-            <h1 class="text-4xl md:text-6xl font-playfair font-extrabold mb-4 animate-fade-in-up">Welcome to Nook Cafe x Bar.</h1>
-            <p class="text-xl md:text-2xl font-jakarta font-light italic animate-fade-in-up delay-100">Your Cozy Spot in Nimman.</p>
-        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <nav id="mobile-menu" class="md:hidden hidden bg-reddish-800/90 py-4 absolute w-full left-0 right-0 shadow-lg">
+            <div class="flex flex-col items-center space-y-4">
+                <a href="#about" class="text-xl font-medium text-gold-200 hover:text-white transition-colors duration-300 py-2" onclick="closeMobileMenu()">Our Story</a>
+                <a href="#menu" class="text-xl font-medium text-gold-200 hover:text-white transition-colors duration-300 py-2" onclick="closeMobileMenu()">Menu</a>
+                <a href="#cta" class="text-xl font-medium text-gold-200 hover:text-white transition-colors duration-300 py-2" onclick="closeMobileMenu()">Visit Us</a>
+            </div>
+        </nav>
     </header>
 
-    <!-- About Us Section -->
-    <section id="about" class="py-16 md:py-24 bg-nookGray-100">
-        <div class="container mx-auto px-4 max-w-4xl">
-            <h2 class="text-3xl md:text-5xl font-playfair font-bold text-nookBrown-800 mb-8 text-center">Our Story, Our Nook</h2>
-            <div class="space-y-6 text-lg text-nookGray-700 leading-relaxed">
-                <p>You know that feeling? When you're looking for a quiet corner to enjoy a great coffee, or a friendly place to unwind with a good drink as the day cools down? That's what we wanted to create with Nook.</p>
-                <p>Our little spot sits right where the buzz of Nimman meets the calm vibe of Suthep mountain. We love this neighborhood. It’s full of life, art, and locals doing their thing, but you can still hear the birds and feel the fresh air from the mountain just a short walk away.</p>
-                <p>We imagined a place that feels like an extension of your own home – comfortable, easygoing, and always ready with something good. So, by day, Nook is your go-to for really special coffee. And when the sun sets, we switch gears. The lights dim a bit, the music changes, and we start shaking up delicious cocktails.</p>
-                <p class="font-semibold text-nookBrown-700">It’s simple, really. Good coffee. Good drinks. Good company. All in a place that feels just right. We can't wait to share it with you.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Menu Section -->
-    <section id="menu" class="py-16 md:py-24 bg-nookGray-50">
-        <div class="container mx-auto px-4 max-w-5xl">
-            <h2 class="text-3xl md:text-5xl font-playfair font-bold text-nookBrown-800 mb-12 text-center">Our Offerings</h2>
-            
-            <div class="grid md:grid-cols-2 gap-12 lg:gap-16">
-                <!-- Coffee Section -->
-                <div class="bg-white p-8 rounded-lg shadow-lg border border-nookBrown-100 hover:shadow-xl transition-shadow duration-300">
-                    <h3 class="text-2xl md:text-4xl font-playfair font-semibold text-nookBrown-700 mb-4">Start Your Day Right – Specialty Pour-Over</h3>
-                    <p class="text-nookGray-600 mb-6 leading-relaxed">We take our coffee seriously, but never stuffy. Our focus is on specialty pour-overs. This means we hand-brew each cup, making sure you get the best out of every bean. We pick quality beans from Thailand and around the world, roasting them just so. It’s a bit of a slow process, but we think a good cup of coffee is worth the wait.</p>
-                    <p class="text-nookBrown-600 mb-6 italic">Come find your favorite, or ask our baristas for a recommendation.</p>
-                    <ul class="space-y-3">
-                        <li class="flex justify-between items-baseline text-lg font-jakarta">
-                            <span class="font-semibold text-nookBrown-800">Single Origin Pour-Over:</span>
-                            <span class="text-nookGray-700">Starting from <span class="font-bold">฿140</span></span>
-                        </li>
-                        <li class="flex justify-between items-baseline text-lg font-jakarta">
-                            <span class="font-semibold text-nookBrown-800">Espresso (Hot/Iced):</span>
-                            <span class="text-nookGray-700">Starting from <span class="font-bold">฿90</span></span>
-                        </li>
-                        <li class="flex justify-between items-baseline text-lg font-jakarta">
-                            <span class="font-semibold text-nookBrown-800">Latte / Cappuccino (Hot/Iced):</span>
-                            <span class="text-nookGray-700">Starting from <span class="font-bold">฿100</span></span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Bar Section -->
-                <div class="bg-white p-8 rounded-lg shadow-lg border border-nookBrown-100 hover:shadow-xl transition-shadow duration-300">
-                    <h3 class="text-2xl md:text-4xl font-playfair font-semibold text-nookBrown-700 mb-4">Evening Drinks – Crafted Cocktails</h3>
-                    <p class="text-nookGray-600 mb-6 leading-relaxed">When the afternoon sun starts to dip, Nook transforms. Our bar comes alive with a focus on fresh ingredients and well-made drinks. We love classic cocktails, but we also like to play with local Thai flavors to create something new and exciting.</p>
-                    <p class="text-nookBrown-600 mb-6 italic">Whether you're celebrating, catching up with friends, or just want a nice drink after a busy day, pull up a chair. Our bar team is here to mix you something wonderful.</p>
-                    <ul class="space-y-3">
-                        <li class="flex justify-between items-baseline text-lg font-jakarta">
-                            <span class="font-semibold text-nookBrown-800">Classic Cocktails (Mojito, Old Fashioned, etc.):</span>
-                            <span class="text-nookGray-700">Starting from <span class="font-bold">฿280</span></span>
-                        </li>
-                        <li class="flex justify-between items-baseline text-lg font-jakarta">
-                            <span class="font-semibold text-nookBrown-800">Signature Nook Cocktails (with local twists):</span>
-                            <span class="text-nookGray-700">Starting from <span class="font-bold">฿320</span></span>
-                        </li>
-                        <li class="flex justify-between items-baseline text-lg font-jakarta">
-                            <span class="font-semibold text-nookBrown-800">Local Craft Beer:</span>
-                            <span class="text-nookGray-700">Starting from <span class="font-bold">฿180</span></span>
-                        </li>
-                        <li class="text-nookGray-500 italic text-sm">(We also have a selection of wines and non-alcoholic options.)</li>
-                    </ul>
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center text-center py-20 px-4">
+            <div class="max-w-4xl mx-auto space-y-8 animate-fade-in">
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-display font-extrabold leading-tight text-gold-500 drop-shadow-lg">
+                    Sawadee ka! Come On In to Pikul's Kitchen.
+                </h1>
+                <p class="text-2xl sm:text-3xl font-body font-light text-gold-200 italic leading-relaxed">
+                    Your spot for real Thai food, made fresh daily.
+                </p>
+                <div class="pt-8">
+                    <a href="#cta" class="inline-block bg-gold-500 text-reddish-900 px-10 py-4 rounded-full text-xl font-bold uppercase tracking-wider hover:bg-white hover:text-reddish-900 transition-all duration-300 ease-in-out shadow-lg transform hover:scale-105">
+                        Get Your Fix!
+                    </a>
                 </div>
             </div>
+        </section>
 
-            <!-- Light Bites Section -->
-            <div class="bg-nookBrown-50 p-8 rounded-lg shadow-lg border border-nookBrown-100 hover:shadow-xl transition-shadow duration-300 mt-12 max-w-2xl mx-auto">
-                <h3 class="text-2xl md:text-3xl font-playfair font-semibold text-nookBrown-700 mb-4">A Little Something Extra (Light Bites)</h3>
-                <p class="text-nookGray-600 mb-6 leading-relaxed">To go with your coffee or cocktails, we offer a small selection of fresh pastries in the morning and tasty little snacks in the evening. Perfect for a quick bite.</p>
-                <ul class="space-y-3">
-                    <li class="flex justify-between items-baseline text-lg font-jakarta">
-                        <span class="font-semibold text-nookBrown-800">Fresh Croissant:</span>
-                        <span class="text-nookGray-700"><span class="font-bold">฿80</span></span>
-                    </li>
-                    <li class="flex justify-between items-baseline text-lg font-jakarta">
-                        <span class="font-semibold text-nookBrown-800">Local Pastries:</span>
-                        <span class="text-nookGray-700">Starting from <span class="font-bold">฿60</span></span>
-                    </li>
-                    <li class="flex justify-between items-baseline text-lg font-jakarta">
-                        <span class="font-semibold text-nookBrown-800">Small Plates / Snacks (Evening):</span>
-                        <span class="text-nookGray-700">Starting from <span class="font-bold">฿120</span></span>
-                    </li>
-                </ul>
+        <!-- Our Little Story (About Us) -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-reddish-800/70">
+            <div class="max-w-4xl mx-auto text-center space-y-12">
+                <h2 class="text-4xl sm:text-5xl font-display font-extrabold text-gold-500 mb-8 leading-tight">Our Little Story</h2>
+                <div class="text-xl md:text-2xl text-gold-100 leading-relaxed space-y-6">
+                    <p>Pikul started this place with a simple idea: cook like grandma. She'd spend hours in the kitchen, learning all the old family recipes. Her dream was to share those real Thai tastes with folks like you.</p>
+                    <p>Every morning, we're at the market, picking the best herbs and spices. We cook everything fresh, with lots of care. It’s like a warm meal from a friend. We hope you feel it.</p>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Call to Action Section -->
-    <section id="contact" class="py-16 md:py-24 bg-nookBrown-200 text-center">
-        <div class="container mx-auto px-4 max-w-3xl">
-            <h2 class="text-3xl md:text-5xl font-playfair font-bold text-nookBrown-900 mb-8">Come Say Hello!</h2>
-            <p class="text-xl md:text-2xl font-jakarta text-nookBrown-800 mb-4">Find us at <span class="font-semibold">22/1 Nimmanhaemin Rd Soi 11, Suthep, Mueang Chiang Mai</span>.</p>
-            <p class="text-xl md:text-2xl font-jakarta text-nookBrown-800 mb-8">We're open daily from <span class="font-semibold">8 AM - 11 PM</span>.</p>
-            <p class="text-2xl md:text-3xl font-playfair italic text-nookBrown-700">See you at Nook!</p>
-        </div>
-    </section>
+        <!-- A Taste of What We Make (Menu/Service Descriptions) -->
+        <section id="menu" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto text-center space-y-16">
+                <h2 class="text-4xl sm:text-5xl font-display font-extrabold text-gold-500 mb-12 leading-tight">A Taste of What We Make</h2>
 
-    <!-- Footer -->
-    <footer class="bg-nookGray-800 text-nookGray-200 py-8 text-center text-sm">
-        <div class="container mx-auto px-4">
-            <p>&copy; <span id="current-year"></span> Nook Cafe x Bar. All rights reserved.</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+                    <!-- Our Pad Thai Gai -->
+                    <div class="bg-reddish-800 rounded-xl p-8 space-y-4 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-2">
+                        <h3 class="text-3xl font-display font-semibold text-gold-500">Our Pad Thai Gai</h3>
+                        <p class="text-lg text-gold-200 leading-relaxed">Noodles, chicken, fresh veggies, and our special sauce. Topped with peanuts. A real crowd-pleaser every time.</p>
+                        <p class="text-2xl font-bold text-gold-500">Only 90 THB</p>
+                    </div>
+
+                    <!-- Tom Yum Goong -->
+                    <div class="bg-reddish-800 rounded-xl p-8 space-y-4 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-2">
+                        <h3 class="text-3xl font-display font-semibold text-gold-500">Tom Yum Goong</h3>
+                        <p class="text-lg text-gold-200 leading-relaxed">This soup is spicy, tangy, and so refreshing! Lots of plump shrimp, mushrooms, and fragrant lemongrass. Perfect for a kick.</p>
+                        <p class="text-2xl font-bold text-gold-500">120 THB</p>
+                    </div>
+
+                    <!-- Green Curry with Chicken -->
+                    <div class="bg-reddish-800 rounded-xl p-8 space-y-4 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-2">
+                        <h3 class="text-3xl font-display font-semibold text-gold-500">Green Curry with Chicken</h3>
+                        <p class="text-lg text-gold-200 leading-relaxed">Creamy coconut milk, tender chicken, bamboo shoots, and a punch of green chili. So comforting. Comes with rice.</p>
+                        <p class="text-2xl font-bold text-gold-500">110 THB</p>
+                    </div>
+
+                    <!-- Mango Sticky Rice -->
+                    <div class="bg-reddish-800 rounded-xl p-8 space-y-4 shadow-xl hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-2">
+                        <h3 class="text-3xl font-display font-semibold text-gold-500">Mango Sticky Rice</h3>
+                        <p class="text-lg text-gold-200 leading-relaxed">Seasonal, ripe mango slices with warm, sweet sticky rice. Drizzled with fresh coconut cream. A happy ending to any meal!</p>
+                        <p class="text-2xl font-bold text-gold-500">80 THB</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What To Do Next (Call-to-Action) -->
+        <section id="cta" class="py-20 px-4 sm:px-6 lg:px-8 bg-reddish-800/70">
+            <div class="max-w-4xl mx-auto text-center space-y-12">
+                <h2 class="text-4xl sm:text-5xl font-display font-extrabold text-gold-500 leading-tight">Hungry yet? Stop by and say hello!</h2>
+                <p class="text-xl md:text-2xl font-light italic text-gold-200 leading-relaxed">We're ready to cook for you.</p>
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-6 pt-8">
+                    <a href="#" class="inline-flex items-center justify-center bg-gold-500 text-reddish-900 px-8 py-4 rounded-full text-xl font-bold uppercase tracking-wider hover:bg-white hover:text-reddish-900 transition-all duration-300 ease-in-out shadow-lg transform hover:scale-105">
+                        <span class="mr-3 text-2xl">👉</span> See Our Full Menu (Your taste buds will thank you!)
+                    </a>
+                    <a href="#" class="inline-flex items-center justify-center bg-gold-500 text-reddish-900 px-8 py-4 rounded-full text-xl font-bold uppercase tracking-wider hover:bg-white hover:text-reddish-900 transition-all duration-300 ease-in-out shadow-lg transform hover:scale-105">
+                        <span class="mr-3 text-2xl">👉</span> Or, Order for Pickup!
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Optional, but good practice) -->
+    <footer class="py-10 bg-reddish-900 text-center text-gold-200 text-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p>&copy; 2023 Pikul's Kitchen. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- JavaScript for Mobile Menu Toggle and Dynamic Year -->
     <script>
-        document.getElementById('mobile-menu-button').addEventListener('click', function () {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
+        // Mobile Menu Toggle Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = mobileMenu.querySelectorAll('a');
+
+            // Function to close the menu
+            window.closeMobileMenu = () => { // Make it global for inline onclick
+                mobileMenu.classList.add('hidden');
+                menuButton.setAttribute('aria-expanded', 'false');
+            };
+
+            menuButton.addEventListener('click', () => {
+                const expanded = menuButton.getAttribute('aria-expanded') === 'true' || false;
+                menuButton.setAttribute('aria-expanded', !expanded);
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when a link is clicked (for smooth scrolling to sections)
+            navLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
         });
-        
-        // Dynamically set current year in footer
-        document.getElementById('current-year').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>
