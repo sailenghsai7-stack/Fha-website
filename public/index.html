@@ -3,232 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nook Cafe x Bar: Your Day, Your Vibe.</title>
+    <title>Nook Cafe x Bar</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <style type="text/tailwindcss">
+    <style>
+        /* Custom Tailwind Configuration (for fonts) */
         @layer base {
-            html {
-                font-family: 'Plus Jakarta Sans', sans-serif;
+            :root {
+                --font-heading: 'Playfair Display', serif;
+                --font-body: 'Plus Jakarta Sans', sans-serif;
             }
+
+            body {
+                font-family: var(--font-body);
+                color: #333; /* A slightly softer black */
+                background-color: #fcfbf8; /* A warm off-white */
+            }
+
             h1, h2, h3, h4, h5, h6 {
-                font-family: 'Playfair Display', serif;
+                font-family: var(--font-heading);
+                color: #222;
             }
+        }
+
+        /* Custom styles for glassmorphism and other elements */
+        .glass-nav {
+            background-color: rgba(255, 255, 255, 0.7); /* White with opacity */
+            backdrop-filter: blur(8px); /* Blur effect */
+            -webkit-backdrop-filter: blur(8px); /* For Safari */
+            border-bottom: 1px solid rgba(220, 220, 220, 0.3); /* Subtle border */
+        }
+
+        /* Custom utility classes */
+        .max-w-prose-narrow {
+            max-width: 60ch; /* For better readability of longer text blocks */
         }
     </style>
 </head>
-<body class="bg-stone-50 text-stone-800 antialiased leading-relaxed">
+<body class="text-neutral-800 bg-stone-50 antialiased">
 
     <!-- Sticky Glassmorphism Navbar -->
-    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/60 border-b border-gray-200/50 py-4 px-6 md:px-10 transition-all duration-300">
-        <div class="max-w-screen-xl mx-auto flex justify-between items-center">
-            <a href="#hero" class="text-2xl font-bold text-stone-900 hover:text-amber-700 transition-colors duration-300">Nook Cafe x Bar</a>
-            
-            <!-- Desktop Menu -->
-            <ul class="hidden md:flex space-x-8">
-                <li><a href="#story" class="text-stone-700 hover:text-amber-700 font-medium transition-colors duration-300">Our Story</a></li>
-                <li><a href="#menu" class="text-stone-700 hover:text-amber-700 font-medium transition-colors duration-300">Menu</a></li>
-                <li><a href="#visit" class="text-stone-700 hover:text-amber-700 font-medium transition-colors duration-300">Visit Us</a></li>
-            </ul>
+    <header class="fixed top-0 left-0 right-0 z-50 py-4 px-6 md:px-8 glass-nav transition-all duration-300">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold font-playfair text-neutral-900 tracking-tight hover:text-amber-700 transition-colors">Nook Cafe x Bar</a>
 
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 text-stone-700 hover:text-amber-700 transition-colors duration-300">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#hero" class="text-neutral-700 hover:text-amber-700 transition-colors text-lg">Home</a>
+                <a href="#our-story" class="text-neutral-700 hover:text-amber-700 transition-colors text-lg">Our Story</a>
+                <a href="#offerings" class="text-neutral-700 hover:text-amber-700 transition-colors text-lg">Offerings</a>
+                <a href="#contact" class="text-neutral-700 hover:text-amber-700 transition-colors text-lg">Visit Us</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all duration-200" aria-label="Toggle mobile menu">
+                <svg class="w-6 h-6 text-neutral-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
             </button>
         </div>
 
-        <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" class="md:hidden hidden absolute top-full left-0 right-0 bg-white/90 backdrop-blur-lg shadow-lg py-4">
-            <ul class="flex flex-col items-center space-y-4">
-                <li><a href="#story" class="text-stone-800 text-lg hover:text-amber-700 font-medium py-2 block transition-colors duration-300">Our Story</a></li>
-                <li><a href="#menu" class="text-stone-800 text-lg hover:text-amber-700 font-medium py-2 block transition-colors duration-300">Menu</a></li>
-                <li><a href="#visit" class="text-stone-800 text-lg hover:text-amber-700 font-medium py-2 block transition-colors duration-300">Visit Us</a></li>
-            </ul>
+        <!-- Mobile Menu (initially hidden, slides down) -->
+        <div id="mobile-menu" class="md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-sm shadow-lg py-4 transition-all duration-300 ease-in-out -translate-y-full opacity-0 pointer-events-none">
+            <nav class="flex flex-col items-center space-y-4">
+                <a href="#hero" class="text-xl text-neutral-700 hover:text-amber-700 py-2 transition-colors w-full text-center" onclick="document.getElementById('mobile-menu-button').click()">Home</a>
+                <a href="#our-story" class="text-xl text-neutral-700 hover:text-amber-700 py-2 transition-colors w-full text-center" onclick="document.getElementById('mobile-menu-button').click()">Our Story</a>
+                <a href="#offerings" class="text-xl text-neutral-700 hover:text-amber-700 py-2 transition-colors w-full text-center" onclick="document.getElementById('mobile-menu-button').click()">Offerings</a>
+                <a href="#contact" class="text-xl text-neutral-700 hover:text-amber-700 py-2 transition-colors w-full text-center" onclick="document.getElementById('mobile-menu-button').click()">Visit Us</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="hero" class="relative bg-cover bg-center h-screen flex items-center justify-center text-center p-8" style="background-image: url('https://images.unsplash.com/photo-1517228308343-47a3297a731b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
-        <div class="absolute inset-0 bg-black/40"></div> <!-- Dark overlay for text readability -->
-        <div class="relative z-10 max-w-3xl mx-auto text-white">
-            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 drop-shadow-lg leading-tight">Morning Mellow, Evening Magic.</h1>
-            <p class="text-xl md:text-2xl font-light drop-shadow-md">Nook Cafe x Bar: Your Day, Your Vibe.</p>
-        </div>
-    </section>
-
-    <!-- Our Story / Our Vibe Section -->
-    <section id="story" class="py-20 md:py-28 px-6 bg-amber-50">
-        <div class="max-w-screen-lg mx-auto text-center">
-            <h2 class="text-4xl md:text-5xl font-bold mb-10 text-stone-900">Our Story / Our Vibe</h2>
-            <div class="space-y-6 text-lg text-stone-700 max-w-3xl mx-auto">
-                <p>Hello from Nook! We're not just a place; we're a feeling. We poured our hearts into creating a spot where you can truly relax, no matter the time.</p>
-                <p>Morning at Nook? It’s all about a gentle start. The scent of fresh coffee fills the air, soft music plays, and our cozy corners invite you to take a breath. Perfect for getting work done, catching up with a friend, or just enjoying some quiet time.</p>
-                <p>As the sun sets, Nook slowly shifts. The lights dim, the vibe gets a little smoother, and our shakers start clinking. Our bar comes alive with creative craft cocktails and good conversation. It's the ideal spot to unwind, share laughs, and make your evening special.</p>
-                <p class="font-semibold text-stone-800">We built Nook to be your everyday escape. Come experience it for yourself!</p>
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative bg-amber-50 flex items-center justify-center min-h-screen overflow-hidden text-center" style="padding-top: 100px;"> <!-- Padding adjusted by JS -->
+            <div class="absolute inset-0 bg-[url('https://source.unsplash.com/random/1600x900/?coffee,bar,cafe,chiangmai,cozy')] bg-cover bg-center opacity-20"></div>
+            <div class="relative z-10 px-4 max-w-4xl mx-auto py-16">
+                <h1 class="text-5xl md:text-7xl font-playfair font-extrabold leading-tight text-neutral-900 mb-4 drop-shadow-sm">Nook Cafe x Bar: Your Kind of Cozy in Chiang Mai.</h1>
+                <p class="text-xl md:text-2xl font-jakarta text-neutral-700 max-w-prose-narrow mx-auto leading-relaxed">Good sips, good company. Day or night, we’re here for you.</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Our Menu & Services Section -->
-    <section id="menu" class="py-20 md:py-28 px-6 bg-white">
-        <div class="max-w-screen-xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-stone-900">Our Menu & Services</h2>
-            
-            <div class="grid md:grid-cols-2 gap-16 md:gap-24">
-                <!-- Morning at Nook -->
-                <div class="bg-stone-50 p-8 rounded-lg shadow-lg">
-                    <h3 class="text-3xl md:text-4xl font-bold text-amber-700 mb-8 text-center">Morning at Nook <span class="block text-xl text-stone-600 font-normal mt-2">(7:00 AM - 4:00 PM)</span></h3>
-                    <p class="text-lg text-stone-700 mb-8 text-center leading-relaxed">Your Perfect Start: Wake up with our freshly brewed coffee. We use quality beans, roasted just right, ensuring a delicious cup every time.</p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-800">Strong Thai Iced Coffee</h4>
-                                <p class="text-sm text-stone-600">A classic kickstart, perfectly sweet and strong. Just how you like it.</p>
-                            </div>
-                            <span class="text-xl font-bold text-stone-900 ml-4">80 THB</span>
-                        </div>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-800">Creamy Latte</h4>
-                                <p class="text-sm text-stone-600">Smooth, comforting, and made with love. A hug in a mug!</p>
-                            </div>
-                            <span class="text-xl font-bold text-stone-900 ml-4">95 THB</span>
-                        </div>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-800">Bold Espresso</h4>
-                                <p class="text-sm text-stone-600">For those who like it quick and punchy.</p>
-                            </div>
-                            <span class="text-xl font-bold text-stone-900 ml-4">70 THB</span>
-                        </div>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-800">Fresh Pastries</h4>
-                                <p class="text-sm text-stone-600">Croissants, muffins, and more. Baked fresh daily to pair perfectly with your coffee.</p>
-                            </div>
-                            <span class="text-xl font-bold text-stone-900 ml-4">from 60 THB</span>
-                        </div>
-                        
-                        <h4 class="text-2xl font-bold text-stone-900 pt-4 pb-2">Light Bites</h4>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-800">Avocado Toast</h4>
-                                <p class="text-sm text-stone-600">Fresh avocado on toasted sourdough. Simple and delicious.</p>
-                            </div>
-                            <span class="text-xl font-bold text-stone-900 ml-4">150 THB</span>
-                        </div>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-800">Yogurt & Granola</h4>
-                                <p class="text-sm text-stone-600">A healthy and refreshing choice.</p>
-                            </div>
-                            <span class="text-xl font-bold text-stone-900 ml-4">120 THB</span>
-                        </div>
-                    </div>
+        <!-- Our Story Section -->
+        <section id="our-story" class="py-20 md:py-28 bg-stone-100 px-6">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-center text-neutral-900 mb-12">Our Story: Nook & Our Neighborhood</h2>
+                <div class="space-y-8 text-lg md:text-xl text-neutral-700 leading-relaxed max-w-prose-narrow mx-auto">
+                    <p>We’re Nook, and we started this place because we fell in love with a little corner of Chiang Mai. Right here, where the vibrant energy of Nimman meets the peaceful slopes of Suthep mountain. It’s a special spot – busy enough to feel alive, but tucked away enough to offer a real breath of fresh air.</p>
+                    <p>We wanted to create a place that felt like coming home. A cozy space where the morning sun lights up a carefully brewed coffee, and the evening glow sets the scene for a thoughtful cocktail. Somewhere you could meet a friend, lose yourself in a book, or just watch the world go by.</p>
+                    <p>From our curated coffee beans to our handcrafted drinks, everything at Nook is about quality, comfort, and a warm welcome. We’re part of this neighborhood, and we invite you to make Nook your own little escape, whenever you need it.</p>
                 </div>
+            </div>
+        </section>
 
-                <!-- Evening at Nook -->
-                <div class="bg-stone-800 text-stone-50 p-8 rounded-lg shadow-lg">
-                    <h3 class="text-3xl md:text-4xl font-bold text-amber-300 mb-8 text-center">Evening at Nook <span class="block text-xl text-stone-300 font-normal mt-2">(5:00 PM - 11:00 PM)</span></h3>
-                    <p class="text-lg text-stone-300 mb-8 text-center leading-relaxed">Craft Cocktails & Good Company: As evening sets in, Nook transforms. Our bar comes alive with unique drinks, fresh ingredients, and a relaxed, friendly atmosphere.</p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-50">Our Signature Siam Gin</h4>
-                                <p class="text-sm text-stone-300">A refreshing twist on a classic, made with local botanicals for a taste of Thailand.</p>
-                            </div>
-                            <span class="text-xl font-bold text-amber-300 ml-4">280 THB</span>
-                        </div>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-50">Spicy Mango Margarita</h4>
-                                <p class="text-sm text-stone-300">Sweet, tangy, and with just the right amount of kick. Made with fresh, ripe mango.</p>
-                            </div>
-                            <span class="text-xl font-bold text-amber-300 ml-4">260 THB</span>
-                        </div>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-50">Classic Old Fashioned</h4>
-                                <p class="text-sm text-stone-300">A timeless favorite, expertly prepared for a smooth sip.</p>
-                            </div>
-                            <span class="text-xl font-bold text-amber-300 ml-4">290 THB</span>
-                        </div>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-50">Local Craft Beers</h4>
-                                <p class="text-sm text-stone-300">We love supporting local! Enjoy a rotating selection from Thailand's best independent breweries.</p>
-                            </div>
-                            <span class="text-xl font-bold text-amber-300 ml-4">from 180 THB</span>
-                        </div>
+        <!-- Our Offerings Section -->
+        <section id="offerings" class="py-20 md:py-28 bg-white px-6">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-center text-neutral-900 mb-16">Our Offerings</h2>
 
-                        <h4 class="text-2xl font-bold text-stone-50 pt-4 pb-2">Sharing Plates</h4>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-50">Crispy Spring Rolls</h4>
-                                <p class="text-sm text-stone-300">Perfect for munching with your drink.</p>
-                            </div>
-                            <span class="text-xl font-bold text-amber-300 ml-4">180 THB</span>
-                        </div>
-                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
-                            <div>
-                                <h4 class="text-xl font-semibold text-stone-50">Cheese & Cold Cuts Platter</h4>
-                                <p class="text-sm text-stone-300">A selection of tasty bites to share with friends.</p>
-                            </div>
-                            <span class="text-xl font-bold text-amber-300 ml-4">350 THB</span>
-                        </div>
+                <div class="grid md:grid-cols-2 gap-16 md:gap-10 lg:gap-20">
+                    <!-- Daytime Offerings -->
+                    <div class="bg-stone-50 p-8 md:p-10 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-3xl md:text-4xl font-playfair font-semibold text-neutral-900 mb-6">Specialty Pour-Over Coffee (Daytime)</h3>
+                        <p class="text-lg text-neutral-700 leading-relaxed mb-8">We love coffee that tells a story, and our pour-overs are brewed to highlight every bit of it. We carefully select specialty beans – often from local farms like Doi Chang, or interesting finds from around the world. Each cup is made with focus and care, just for you. It's a slow, beautiful process, and the result is a clean, flavorful coffee that’s perfect for savoring.</p>
+
+                        <h4 class="text-2xl font-playfair font-medium text-neutral-800 mb-6 border-b pb-2 border-amber-200">A Taste of Our Coffee Menu:</h4>
+                        <ul class="space-y-4 text-lg text-neutral-700">
+                            <li class="flex justify-between items-baseline pb-2 border-b border-dashed border-neutral-200">
+                                <span>Single Origin Pour-over</span>
+                                <span class="font-medium text-neutral-800">From 140 THB</span>
+                            </li>
+                            <li class="flex justify-between items-baseline pb-2 border-b border-dashed border-neutral-200">
+                                <span>Cold Brew</span>
+                                <span class="font-medium text-neutral-800">120 THB</span>
+                            </li>
+                            <li class="flex justify-between items-baseline pb-2 border-b border-dashed border-neutral-200">
+                                <span>Espresso</span>
+                                <span class="font-medium text-neutral-800">90 THB</span>
+                            </li>
+                            <li class="flex justify-between items-baseline pb-2 border-b border-dashed border-neutral-200">
+                                <span>Latte / Cappuccino</span>
+                                <span class="font-medium text-neutral-800">110 THB</span>
+                            </li>
+                            <li class="flex justify-between items-baseline">
+                                <span>Thai Iced Coffee</span>
+                                <span class="font-medium text-neutral-800">100 THB</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Nighttime Offerings -->
+                    <div class="bg-stone-50 p-8 md:p-10 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-3xl md:text-4xl font-playfair font-semibold text-neutral-900 mb-6">Evening Craft Cocktails (Nighttime)</h3>
+                        <p class="text-lg text-neutral-700 leading-relaxed mb-8">As the sun sets, Nook transforms. Our bar comes alive with the clinking of ice and the scent of fresh ingredients. Our team loves mixing up unique craft cocktails, using local herbs, seasonal fruits, and quality spirits. Whether you fancy a perfectly made classic, or one of our signature creations, it’s all about a relaxed, enjoyable evening. Come unwind and enjoy a good drink.</p>
+
+                        <h4 class="text-2xl font-playfair font-medium text-neutral-800 mb-6 border-b pb-2 border-amber-200">A Taste of Our Cocktail Menu:</h4>
+                        <ul class="space-y-4 text-lg text-neutral-700">
+                            <li class="flex justify-between items-baseline pb-2 border-b border-dashed border-neutral-200">
+                                <span>Signature Cocktails (e.g., Mango Sticky Rice Old Fashioned)</span>
+                                <span class="font-medium text-neutral-800">From 290 THB</span>
+                            </li>
+                            <li class="flex justify-between items-baseline pb-2 border-b border-dashed border-neutral-200">
+                                <span>Classic Cocktails (e.g., Gin & Tonic, Mojito)</span>
+                                <span class="font-medium text-neutral-800">From 280 THB</span>
+                            </li>
+                            <li class="flex justify-between items-baseline pb-2 border-b border-dashed border-neutral-200">
+                                <span>Local Craft Beer</span>
+                                <span class="font-medium text-neutral-800">From 180 THB</span>
+                            </li>
+                            <li class="flex justify-between items-baseline">
+                                <span>House Wine (Glass)</span>
+                                <span class="font-medium text-neutral-800">220 THB</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Call-to-Action / Visit Us Section -->
-    <section id="visit" class="py-20 md:py-28 px-6 bg-amber-50">
-        <div class="max-w-screen-md mx-auto text-center">
-            <h2 class="text-4xl md:text-5xl font-bold mb-10 text-stone-900">Ready to Visit?</h2>
-            <p class="text-2xl md:text-3xl font-semibold text-amber-700 mb-6">We're open everyday!</p>
-            <p class="text-xl md:text-2xl text-stone-700 mb-2"><strong>Morning Coffee:</strong> 7 AM - 4 PM</p>
-            <p class="text-xl md:text-2xl text-stone-700 mb-8"><strong>Evening Cocktails:</strong> 5 PM - 11 PM</p>
-            
-            <p class="text-xl md:text-2xl text-stone-800 mb-8">Find us right here at <a href="https://maps.google.com/?q=Your%20Street%20Address" target="_blank" class="text-amber-700 hover:underline font-semibold transition-colors duration-300">[Your Street Address / Link to Map]</a>.</p>
-            
-            <p class="text-2xl md:text-3xl font-bold text-stone-900">Come say hi – we can't wait to welcome you to Nook!</p>
-        </div>
-    </section>
+        <!-- Come Find Your Nook Section -->
+        <section id="contact" class="py-20 md:py-28 bg-stone-100 px-6">
+            <div class="container mx-auto max-w-2xl text-center">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-neutral-900 mb-10">Come Find Your Nook</h2>
 
-    <!-- Footer -->
-    <footer class="bg-stone-900 text-stone-400 py-8 px-6 text-center text-sm">
+                <div class="space-y-6 text-lg md:text-xl text-neutral-700 leading-relaxed">
+                    <p class="mb-4">We'd love to see you!</p>
+                    <p class="font-bold text-2xl md:text-3xl text-neutral-800 font-playfair">Nook Cafe x Bar</p>
+                    <address class="not-italic text-lg md:text-xl">
+                        <a href="https://maps.google.com/?q=22/3+Suthep+Road,+Nimman,+Chiang+Mai" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700 transition-colors underline-offset-4 hover:underline">
+                            22/3 Suthep Road, Nimman, Chiang Mai
+                        </a>
+                    </address>
+                    <div class="text-lg md:text-xl">
+                        <p><strong class="font-semibold text-neutral-800">Open Hours:</strong></p>
+                        <p>Daily: 8:00 AM - 11:00 PM</p>
+                        <p>Coffee served until 6:00 PM | Cocktails served from 5:00 PM</p>
+                    </div>
+                    <p class="pt-4 text-xl md:text-2xl font-playfair font-semibold text-neutral-800">Come say hello. We’ll have a spot ready for you.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-10 bg-neutral-900 text-neutral-300 text-center text-sm px-6">
         <p>&copy; <span id="current-year"></span> Nook Cafe x Bar. All rights reserved.</p>
     </footer>
 
-    <!-- JavaScript for Mobile Menu and Current Year -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const navLinks = document.querySelectorAll('#mobile-menu a, .hidden.md\\:flex a'); // Select links in both mobile and desktop navs
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
 
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-
-            // Close mobile menu when a link is clicked
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                    }
-                });
-            });
-
-            // Set current year in footer
-            document.getElementById('current-year').textContent = new Date().getFullYear();
+        mobileMenuButton.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.contains('translate-y-0');
+            if (isOpen) {
+                mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                mobileMenuButton.innerHTML = `<svg class="w-6 h-6 text-neutral-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>`;
+            } else {
+                mobileMenu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                mobileMenuButton.innerHTML = `<svg class="w-6 h-6 text-neutral-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            }
         });
-    </script>
 
+        // Close mobile menu when a link is clicked
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // Check if the menu is open before trying to close
+                if (mobileMenu.classList.contains('translate-y-0')) {
+                    mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                    mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                    mobileMenuButton.innerHTML = `<svg class="w-6 h-6 text-neutral-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>`;
+                }
+            });
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Adjust hero section padding-top for fixed navbar
+        const header = document.querySelector('header');
+        const heroSection = document.getElementById('hero');
+
+        function adjustHeroPadding() {
+            const headerHeight = header.offsetHeight;
+            // Set padding-top for the hero section to push content below the fixed header
+            heroSection.style.paddingTop = `${headerHeight + 32}px`; // Add extra space (32px) below navbar
+            heroSection.style.minHeight = `calc(100vh - ${headerHeight}px)`; // Ensure hero still takes up screen height minus nav
+        }
+
+        // Initial adjustment
+        adjustHeroPadding();
+
+        // Adjust on resize and orientation change
+        window.addEventListener('resize', adjustHeroPadding);
+        window.addEventListener('orientationchange', adjustHeroPadding);
+    </script>
 </body>
 </html>
