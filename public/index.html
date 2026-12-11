@@ -1,200 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Responsive Website</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Nook Cafe x Bar: Your Day, Your Vibe.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Custom styles for hamburger menu animation */
-        .hamburger-line {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background-color: currentColor; /* Inherits text color from parent */
-            transition: all 0.3s ease-in-out;
-        }
-        .hamburger-open .hamburger-line:nth-child(1) {
-            transform: translateY(6px) rotate(45deg);
-        }
-        .hamburger-open .hamburger-line:nth-child(2) {
-            opacity: 0;
-        }
-        .hamburger-open .hamburger-line:nth-child(3) {
-            transform: translateY(-6px) rotate(-45deg);
+    <style type="text/tailwindcss">
+        @layer base {
+            html {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                font-family: 'Playfair Display', serif;
+            }
         }
     </style>
 </head>
-<body class="font-sans text-gray-800 bg-gray-50 antialiased">
+<body class="bg-stone-50 text-stone-800 antialiased leading-relaxed">
 
-    <!-- Header -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
-            <a href="#" class="text-2xl font-bold text-indigo-600">MyBrand</a>
+    <!-- Sticky Glassmorphism Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/60 border-b border-gray-200/50 py-4 px-6 md:px-10 transition-all duration-300">
+        <div class="max-w-screen-xl mx-auto flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold text-stone-900 hover:text-amber-700 transition-colors duration-300">Nook Cafe x Bar</a>
             
-            <!-- Desktop Navigation -->
-            <div class="hidden md:flex space-x-6">
-                <a href="#hero" class="text-gray-600 hover:text-indigo-600 transition duration-300">Home</a>
-                <a href="#features" class="text-gray-600 hover:text-indigo-600 transition duration-300">Features</a>
-                <a href="#about" class="text-gray-600 hover:text-indigo-600 transition duration-300">About</a>
-                <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition duration-300">Contact</a>
-            </div>
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#story" class="text-stone-700 hover:text-amber-700 font-medium transition-colors duration-300">Our Story</a></li>
+                <li><a href="#menu" class="text-stone-700 hover:text-amber-700 font-medium transition-colors duration-300">Menu</a></li>
+                <li><a href="#visit" class="text-stone-700 hover:text-amber-700 font-medium transition-colors duration-300">Visit Us</a></li>
+            </ul>
 
-            <!-- Mobile menu button -->
-            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-300">
-                <span class="sr-only">Open main menu</span>
-                <div class="space-y-1.5">
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 text-stone-700 hover:text-amber-700 transition-colors duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
-        </nav>
-
-        <!-- Mobile menu content -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg pb-4">
-            <div class="px-4 pt-2 pb-3 space-y-1">
-                <a href="#hero" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Home</a>
-                <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Features</a>
-                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">About</a>
-                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Contact</a>
-            </div>
         </div>
-    </header>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="md:hidden hidden absolute top-full left-0 right-0 bg-white/90 backdrop-blur-lg shadow-lg py-4">
+            <ul class="flex flex-col items-center space-y-4">
+                <li><a href="#story" class="text-stone-800 text-lg hover:text-amber-700 font-medium py-2 block transition-colors duration-300">Our Story</a></li>
+                <li><a href="#menu" class="text-stone-800 text-lg hover:text-amber-700 font-medium py-2 block transition-colors duration-300">Menu</a></li>
+                <li><a href="#visit" class="text-stone-800 text-lg hover:text-amber-700 font-medium py-2 block transition-colors duration-300">Visit Us</a></li>
+            </ul>
+        </div>
+    </nav>
 
     <!-- Hero Section -->
-    <section id="hero" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-20 md:py-32">
-        <div class="container mx-auto px-4 text-center">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
-                Unlock Your Potential with Our Innovative Solutions
-            </h1>
-            <p class="text-lg md:text-xl lg:text-2xl mb-8 opacity-90 max-w-3xl mx-auto">
-                Revolutionary tools and services designed to streamline your workflow and boost productivity.
-            </p>
-            <a href="#features" class="inline-block bg-white text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800 transition duration-300 px-8 py-3 rounded-full text-lg font-semibold shadow-lg transform hover:scale-105">
-                Learn More
-            </a>
+    <section id="hero" class="relative bg-cover bg-center h-screen flex items-center justify-center text-center p-8" style="background-image: url('https://images.unsplash.com/photo-1517228308343-47a3297a731b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        <div class="absolute inset-0 bg-black/40"></div> <!-- Dark overlay for text readability -->
+        <div class="relative z-10 max-w-3xl mx-auto text-white">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 drop-shadow-lg leading-tight">Morning Mellow, Evening Magic.</h1>
+            <p class="text-xl md:text-2xl font-light drop-shadow-md">Nook Cafe x Bar: Your Day, Your Vibe.</p>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="py-16 md:py-24 bg-white">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Powerful Features Designed for You</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Feature Card 1 -->
-                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
-                    <div class="text-indigo-600 text-5xl mb-4">💡</div> <!-- Icon placeholder -->
-                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Intuitive Interface</h3>
-                    <p class="text-gray-600">Easy to use and navigate, ensuring a smooth experience for all users.</p>
+    <!-- Our Story / Our Vibe Section -->
+    <section id="story" class="py-20 md:py-28 px-6 bg-amber-50">
+        <div class="max-w-screen-lg mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-10 text-stone-900">Our Story / Our Vibe</h2>
+            <div class="space-y-6 text-lg text-stone-700 max-w-3xl mx-auto">
+                <p>Hello from Nook! We're not just a place; we're a feeling. We poured our hearts into creating a spot where you can truly relax, no matter the time.</p>
+                <p>Morning at Nook? It’s all about a gentle start. The scent of fresh coffee fills the air, soft music plays, and our cozy corners invite you to take a breath. Perfect for getting work done, catching up with a friend, or just enjoying some quiet time.</p>
+                <p>As the sun sets, Nook slowly shifts. The lights dim, the vibe gets a little smoother, and our shakers start clinking. Our bar comes alive with creative craft cocktails and good conversation. It's the ideal spot to unwind, share laughs, and make your evening special.</p>
+                <p class="font-semibold text-stone-800">We built Nook to be your everyday escape. Come experience it for yourself!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Menu & Services Section -->
+    <section id="menu" class="py-20 md:py-28 px-6 bg-white">
+        <div class="max-w-screen-xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-stone-900">Our Menu & Services</h2>
+            
+            <div class="grid md:grid-cols-2 gap-16 md:gap-24">
+                <!-- Morning at Nook -->
+                <div class="bg-stone-50 p-8 rounded-lg shadow-lg">
+                    <h3 class="text-3xl md:text-4xl font-bold text-amber-700 mb-8 text-center">Morning at Nook <span class="block text-xl text-stone-600 font-normal mt-2">(7:00 AM - 4:00 PM)</span></h3>
+                    <p class="text-lg text-stone-700 mb-8 text-center leading-relaxed">Your Perfect Start: Wake up with our freshly brewed coffee. We use quality beans, roasted just right, ensuring a delicious cup every time.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-800">Strong Thai Iced Coffee</h4>
+                                <p class="text-sm text-stone-600">A classic kickstart, perfectly sweet and strong. Just how you like it.</p>
+                            </div>
+                            <span class="text-xl font-bold text-stone-900 ml-4">80 THB</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-800">Creamy Latte</h4>
+                                <p class="text-sm text-stone-600">Smooth, comforting, and made with love. A hug in a mug!</p>
+                            </div>
+                            <span class="text-xl font-bold text-stone-900 ml-4">95 THB</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-800">Bold Espresso</h4>
+                                <p class="text-sm text-stone-600">For those who like it quick and punchy.</p>
+                            </div>
+                            <span class="text-xl font-bold text-stone-900 ml-4">70 THB</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-800">Fresh Pastries</h4>
+                                <p class="text-sm text-stone-600">Croissants, muffins, and more. Baked fresh daily to pair perfectly with your coffee.</p>
+                            </div>
+                            <span class="text-xl font-bold text-stone-900 ml-4">from 60 THB</span>
+                        </div>
+                        
+                        <h4 class="text-2xl font-bold text-stone-900 pt-4 pb-2">Light Bites</h4>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-800">Avocado Toast</h4>
+                                <p class="text-sm text-stone-600">Fresh avocado on toasted sourdough. Simple and delicious.</p>
+                            </div>
+                            <span class="text-xl font-bold text-stone-900 ml-4">150 THB</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-300 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-800">Yogurt & Granola</h4>
+                                <p class="text-sm text-stone-600">A healthy and refreshing choice.</p>
+                            </div>
+                            <span class="text-xl font-bold text-stone-900 ml-4">120 THB</span>
+                        </div>
+                    </div>
                 </div>
-                <!-- Feature Card 2 -->
-                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
-                    <div class="text-indigo-600 text-5xl mb-4">🚀</div> <!-- Icon placeholder -->
-                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Blazing Fast Performance</h3>
-                    <p class="text-gray-600">Optimized for speed, so you spend less time waiting and more time doing.</p>
-                </div>
-                <!-- Feature Card 3 -->
-                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
-                    <div class="text-indigo-600 text-5xl mb-4">🔒</div> <!-- Icon placeholder -->
-                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Secure & Reliable</h3>
-                    <p class="text-gray-600">Your data is safe with us, protected by industry-leading security protocols.</p>
-                </div>
-                <!-- Feature Card 4 -->
-                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
-                    <div class="text-indigo-600 text-5xl mb-4">📊</div> <!-- Icon placeholder -->
-                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Advanced Analytics</h3>
-                    <p class="text-gray-600">Gain deep insights into your operations with comprehensive reporting.</p>
-                </div>
-                <!-- Feature Card 5 -->
-                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
-                    <div class="text-indigo-600 text-5xl mb-4">🤝</div> <!-- Icon placeholder -->
-                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Seamless Collaboration</h3>
-                    <p class="text-gray-600">Work together effortlessly with integrated team features.</p>
-                </div>
-                <!-- Feature Card 6 -->
-                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
-                    <div class="text-indigo-600 text-5xl mb-4">📱</div> <!-- Icon placeholder -->
-                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Cross-Device Compatible</h3>
-                    <p class="text-gray-600">Access your work from any device, anywhere, anytime.</p>
+
+                <!-- Evening at Nook -->
+                <div class="bg-stone-800 text-stone-50 p-8 rounded-lg shadow-lg">
+                    <h3 class="text-3xl md:text-4xl font-bold text-amber-300 mb-8 text-center">Evening at Nook <span class="block text-xl text-stone-300 font-normal mt-2">(5:00 PM - 11:00 PM)</span></h3>
+                    <p class="text-lg text-stone-300 mb-8 text-center leading-relaxed">Craft Cocktails & Good Company: As evening sets in, Nook transforms. Our bar comes alive with unique drinks, fresh ingredients, and a relaxed, friendly atmosphere.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-50">Our Signature Siam Gin</h4>
+                                <p class="text-sm text-stone-300">A refreshing twist on a classic, made with local botanicals for a taste of Thailand.</p>
+                            </div>
+                            <span class="text-xl font-bold text-amber-300 ml-4">280 THB</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-50">Spicy Mango Margarita</h4>
+                                <p class="text-sm text-stone-300">Sweet, tangy, and with just the right amount of kick. Made with fresh, ripe mango.</p>
+                            </div>
+                            <span class="text-xl font-bold text-amber-300 ml-4">260 THB</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-50">Classic Old Fashioned</h4>
+                                <p class="text-sm text-stone-300">A timeless favorite, expertly prepared for a smooth sip.</p>
+                            </div>
+                            <span class="text-xl font-bold text-amber-300 ml-4">290 THB</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-50">Local Craft Beers</h4>
+                                <p class="text-sm text-stone-300">We love supporting local! Enjoy a rotating selection from Thailand's best independent breweries.</p>
+                            </div>
+                            <span class="text-xl font-bold text-amber-300 ml-4">from 180 THB</span>
+                        </div>
+
+                        <h4 class="text-2xl font-bold text-stone-50 pt-4 pb-2">Sharing Plates</h4>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-50">Crispy Spring Rolls</h4>
+                                <p class="text-sm text-stone-300">Perfect for munching with your drink.</p>
+                            </div>
+                            <span class="text-xl font-bold text-amber-300 ml-4">180 THB</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-dashed border-gray-500 pb-2">
+                            <div>
+                                <h4 class="text-xl font-semibold text-stone-50">Cheese & Cold Cuts Platter</h4>
+                                <p class="text-sm text-stone-300">A selection of tasty bites to share with friends.</p>
+                            </div>
+                            <span class="text-xl font-bold text-amber-300 ml-4">350 THB</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section / Call to Action -->
-    <section id="about" class="bg-indigo-700 text-white py-16 md:py-24">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Transform Your Business?</h2>
-            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8 opacity-90">
-                Join thousands of satisfied customers who are already experiencing the difference. Our dedicated team is here to support you every step of the way.
-            </p>
-            <a href="#contact" class="inline-block bg-white text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800 transition duration-300 px-8 py-3 rounded-full text-lg font-semibold shadow-lg transform hover:scale-105">
-                Get Started Today
-            </a>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 md:py-24 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Contact Us</h2>
-            <div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-md">
-                <form action="#" method="POST" class="space-y-6">
-                    <div>
-                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
-                        <input type="text" id="name" name="name" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="Your Name" required>
-                    </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-                        <input type="email" id="email" name="email" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="your@email.com" required>
-                    </div>
-                    <div>
-                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
-                        <textarea id="message" name="message" rows="5" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="Your message..." required></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-indigo-600 text-white py-3 px-4 rounded-md font-semibold hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition duration-300">
-                        Send Message
-                    </button>
-                </form>
-            </div>
+    <!-- Call-to-Action / Visit Us Section -->
+    <section id="visit" class="py-20 md:py-28 px-6 bg-amber-50">
+        <div class="max-w-screen-md mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-10 text-stone-900">Ready to Visit?</h2>
+            <p class="text-2xl md:text-3xl font-semibold text-amber-700 mb-6">We're open everyday!</p>
+            <p class="text-xl md:text-2xl text-stone-700 mb-2"><strong>Morning Coffee:</strong> 7 AM - 4 PM</p>
+            <p class="text-xl md:text-2xl text-stone-700 mb-8"><strong>Evening Cocktails:</strong> 5 PM - 11 PM</p>
+            
+            <p class="text-xl md:text-2xl text-stone-800 mb-8">Find us right here at <a href="https://maps.google.com/?q=Your%20Street%20Address" target="_blank" class="text-amber-700 hover:underline font-semibold transition-colors duration-300">[Your Street Address / Link to Map]</a>.</p>
+            
+            <p class="text-2xl md:text-3xl font-bold text-stone-900">Come say hi – we can't wait to welcome you to Nook!</p>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-gray-300 py-10">
-        <div class="container mx-auto px-4 text-center md:flex md:justify-between md:items-center">
-            <p class="mb-4 md:mb-0">&copy; 2023 MyBrand. All rights reserved.</p>
-            <div class="flex space-x-6 justify-center">
-                <a href="#" class="hover:text-white transition duration-300">Privacy Policy</a>
-                <a href="#" class="hover:text-white transition duration-300">Terms of Service</a>
-                <!-- Social Media Icons (placeholders) -->
-                <a href="#" class="hover:text-white transition duration-300">Facebook</a>
-                <a href="#" class="hover:text-white transition duration-300">Twitter</a>
-            </div>
-        </div>
+    <footer class="bg-stone-900 text-stone-400 py-8 px-6 text-center text-sm">
+        <p>&copy; <span id="current-year"></span> Nook Cafe x Bar. All rights reserved.</p>
     </footer>
 
-    <!-- JavaScript for Mobile Menu Toggle -->
+    <!-- JavaScript for Mobile Menu and Current Year -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const button = document.getElementById('mobile-menu-button');
-            const menu = document.getElementById('mobile-menu');
-            const navLinks = menu.querySelectorAll('a');
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('#mobile-menu a, .hidden.md\\:flex a'); // Select links in both mobile and desktop navs
 
-            button.addEventListener('click', function () {
-                menu.classList.toggle('hidden');
-                button.classList.toggle('hamburger-open'); // Toggles class for hamburger animation
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
             });
 
-            // Close menu when a link is clicked (for smooth scrolling)
+            // Close mobile menu when a link is clicked
             navLinks.forEach(link => {
-                link.addEventListener('click', function () {
-                    menu.classList.add('hidden');
-                    button.classList.remove('hamburger-open');
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
                 });
             });
+
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
         });
     </script>
 
