@@ -1,233 +1,202 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nook Cafe x Bar - Chiang Mai</title>
+    <title>Modern Responsive Website</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class', // Enforce dark mode for this site
-            theme: {
-                extend: {
-                    colors: {
-                        amber: {
-                            50: '#fffdf5',
-                            100: '#fffbe0',
-                            200: '#fff3bf',
-                            300: '#ffe699',
-                            400: '#ffd973',
-                            500: '#ffcc4d', // Primary Nook accent color
-                            600: '#e6b845',
-                            700: '#cc9933',
-                            800: '#b37d22',
-                            900: '#996611',
-                        },
-                    },
-                    fontFamily: {
-                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', 'sans-serif'], // Modern system font stack
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* Optional: Custom style for hero background. You can replace the background-color with an image. */
-        .hero-background {
-            background-color: #1a202c; /* Fallback for no image, matches bg-gray-900 */
-            /* Example with image: background-image: url('https://source.unsplash.com/random/1600x900/?cafe,bar,chiangmai'); */
-            background-size: cover;
-            background-position: center;
+        /* Custom styles for hamburger menu animation */
+        .hamburger-line {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: currentColor; /* Inherits text color from parent */
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger-open .hamburger-line:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+        .hamburger-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-open .hamburger-line:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
         }
     </style>
 </head>
-<body class="bg-gray-900 text-gray-100 font-sans antialiased">
+<body class="font-sans text-gray-800 bg-gray-50 antialiased">
 
-    <!-- Navigation -->
-    <nav class="bg-gray-800 p-4 sticky top-0 z-50 shadow-lg">
-        <div class="container mx-auto flex justify-between items-center">
-            <a href="#home" class="text-2xl font-bold text-amber-500">Nook Cafe x Bar</a>
-            <div class="space-x-6 hidden md:block">
-                <a href="#home" class="hover:text-amber-400 transition-colors duration-200">Home</a>
-                <a href="#menu" class="hover:text-amber-400 transition-colors duration-200">Menu</a>
-                <a href="#about" class="hover:text-amber-400 transition-colors duration-200">About</a>
-                <a href="#contact" class="hover:text-amber-400 transition-colors duration-200">Contact</a>
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold text-indigo-600">MyBrand</a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#hero" class="text-gray-600 hover:text-indigo-600 transition duration-300">Home</a>
+                <a href="#features" class="text-gray-600 hover:text-indigo-600 transition duration-300">Features</a>
+                <a href="#about" class="text-gray-600 hover:text-indigo-600 transition duration-300">About</a>
+                <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition duration-300">Contact</a>
             </div>
-            <!-- Mobile Menu Toggle (optional, for a complete responsive solution, but for single file simple nav this is omitted) -->
+
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-300">
+                <span class="sr-only">Open main menu</span>
+                <div class="space-y-1.5">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </div>
+            </button>
+        </nav>
+
+        <!-- Mobile menu content -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg pb-4">
+            <div class="px-4 pt-2 pb-3 space-y-1">
+                <a href="#hero" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Home</a>
+                <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Features</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">About</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50">Contact</a>
+            </div>
         </div>
-    </nav>
+    </header>
 
     <!-- Hero Section -->
-    <section id="home" class="relative hero-background min-h-screen flex items-center justify-center text-center p-8">
-        <div class="absolute inset-0 bg-black opacity-70"></div>
-        <div class="relative z-10 max-w-4xl mx-auto">
-            <h1 class="text-5xl md:text-7xl font-bold text-amber-500 mb-6 leading-tight">
-                Welcome to Nook Cafe x Bar
+    <section id="hero" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-20 md:py-32">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+                Unlock Your Potential with Our Innovative Solutions
             </h1>
-            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">
-                Your cozy escape in the heart of Chiang Mai, serving exquisite coffee and craft cocktails.
+            <p class="text-lg md:text-xl lg:text-2xl mb-8 opacity-90 max-w-3xl mx-auto">
+                Revolutionary tools and services designed to streamline your workflow and boost productivity.
             </p>
-            <a href="#menu" class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold py-3 px-8 rounded-full transition duration-300 ease-in-out transform hover:scale-105">
-                View Menu
+            <a href="#features" class="inline-block bg-white text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800 transition duration-300 px-8 py-3 rounded-full text-lg font-semibold shadow-lg transform hover:scale-105">
+                Learn More
             </a>
         </div>
     </section>
 
-    <main>
-        <!-- Menu Section -->
-        <section id="menu" class="py-16 bg-gray-900">
-            <div class="container mx-auto px-4">
-                <h2 class="text-4xl font-bold text-amber-500 text-center mb-12">Our Offerings</h2>
+    <!-- Features Section -->
+    <section id="features" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Powerful Features Designed for You</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature Card 1 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="text-indigo-600 text-5xl mb-4">💡</div> <!-- Icon placeholder -->
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Intuitive Interface</h3>
+                    <p class="text-gray-600">Easy to use and navigate, ensuring a smooth experience for all users.</p>
+                </div>
+                <!-- Feature Card 2 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="text-indigo-600 text-5xl mb-4">🚀</div> <!-- Icon placeholder -->
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Blazing Fast Performance</h3>
+                    <p class="text-gray-600">Optimized for speed, so you spend less time waiting and more time doing.</p>
+                </div>
+                <!-- Feature Card 3 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="text-indigo-600 text-5xl mb-4">🔒</div> <!-- Icon placeholder -->
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Secure & Reliable</h3>
+                    <p class="text-gray-600">Your data is safe with us, protected by industry-leading security protocols.</p>
+                </div>
+                <!-- Feature Card 4 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="text-indigo-600 text-5xl mb-4">📊</div> <!-- Icon placeholder -->
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Advanced Analytics</h3>
+                    <p class="text-gray-600">Gain deep insights into your operations with comprehensive reporting.</p>
+                </div>
+                <!-- Feature Card 5 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="text-indigo-600 text-5xl mb-4">🤝</div> <!-- Icon placeholder -->
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Seamless Collaboration</h3>
+                    <p class="text-gray-600">Work together effortlessly with integrated team features.</p>
+                </div>
+                <!-- Feature Card 6 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="text-indigo-600 text-5xl mb-4">📱</div> <!-- Icon placeholder -->
+                    <h3 class="text-xl font-semibold mb-2 text-gray-900">Cross-Device Compatible</h3>
+                    <p class="text-gray-600">Access your work from any device, anywhere, anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="mb-16">
-                    <h3 class="text-3xl font-semibold text-amber-400 mb-8 text-center">Coffee</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <!-- Coffee Item 1 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Espresso</h4>
-                            <p class="text-lg text-gray-300">A strong, aromatic shot of pure coffee essence.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">80 THB</span>
-                        </div>
-                        <!-- Coffee Item 2 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Americano</h4>
-                            <p class="text-lg text-gray-300">Bold espresso diluted with hot water, served black.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">90 THB</span>
-                        </div>
-                        <!-- Coffee Item 3 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Latte</h4>
-                            <p class="text-lg text-gray-300">Creamy espresso with steamed milk and a thin layer of foam.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">110 THB</span>
-                        </div>
-                        <!-- Coffee Item 4 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Cappuccino</h4>
-                            <p class="text-lg text-gray-300">Equal parts espresso, steamed milk, and rich foamed milk.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">110 THB</span>
-                        </div>
-                        <!-- Coffee Item 5 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Mocha</h4>
-                            <p class="text-lg text-gray-300">A delightful blend of premium chocolate, espresso, and steamed milk.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">120 THB</span>
-                        </div>
-                        <!-- Coffee Item 6 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Cold Brew</h4>
-                            <p class="text-lg text-gray-300">Smooth, low-acid coffee steeped for hours, served chilled.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">130 THB</span>
-                        </div>
+    <!-- About Section / Call to Action -->
+    <section id="about" class="bg-indigo-700 text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Transform Your Business?</h2>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8 opacity-90">
+                Join thousands of satisfied customers who are already experiencing the difference. Our dedicated team is here to support you every step of the way.
+            </p>
+            <a href="#contact" class="inline-block bg-white text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800 transition duration-300 px-8 py-3 rounded-full text-lg font-semibold shadow-lg transform hover:scale-105">
+                Get Started Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Contact Us</h2>
+            <div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                <form action="#" method="POST" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="name" name="name" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="Your Name" required>
                     </div>
-                </div>
-
-                <div>
-                    <h3 class="text-3xl font-semibold text-amber-400 mb-8 text-center">Cocktails</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <!-- Cocktail Item 1 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Old Fashioned</h4>
-                            <p class="text-lg text-gray-300">Classic whisky cocktail with bitters, sugar, and an orange twist.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">280 THB</span>
-                        </div>
-                        <!-- Cocktail Item 2 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Margarita</h4>
-                            <p class="text-lg text-gray-300">Tequila, triple sec, and fresh lime juice, served with a salted rim.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">260 THB</span>
-                        </div>
-                        <!-- Cocktail Item 3 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Mojito</h4>
-                            <p class="text-lg text-gray-300">Refreshing mix of rum, muddled lime, fresh mint, and soda water.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">250 THB</span>
-                        </div>
-                        <!-- Cocktail Item 4 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Gin & Tonic</h4>
-                            <p class="text-lg text-gray-300">Crisp gin paired with premium tonic water and a slice of lime.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">240 THB</span>
-                        </div>
-                        <!-- Cocktail Item 5 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Espresso Martini</h4>
-                            <p class="text-lg text-gray-300">A stimulating blend of vodka, coffee liqueur, and freshly brewed espresso.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">270 THB</span>
-                        </div>
-                        <!-- Cocktail Item 6 -->
-                        <div class="bg-gray-800 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-700">
-                            <h4 class="text-2xl font-semibold text-amber-400 mb-2">Nook Special</h4>
-                            <p class="text-lg text-gray-300">Our signature creation, a secret blend of exotic flavors crafted just for you.</p>
-                            <span class="text-xl font-bold text-gray-200 mt-3 block">300 THB</span>
-                        </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="your@email.com" required>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About & Hours Section -->
-        <section id="about" class="py-16 bg-gray-800">
-            <div class="container mx-auto px-4">
-                <h2 class="text-4xl font-bold text-amber-500 text-center mb-12">About Nook Cafe x Bar</h2>
-                <div class="max-w-3xl mx-auto text-center">
-                    <p class="text-lg text-gray-300 leading-relaxed mb-8">
-                        Nestled in a quiet corner of Chiang Mai, Nook Cafe x Bar is designed to be your serene escape.
-                        We pride ourselves on a cozy atmosphere where you can unwind with a perfectly brewed coffee
-                        during the day or enjoy expertly crafted cocktails as the evening sets in. Our space is
-                        thoughtfully designed to offer comfort and charm, making it an ideal spot for catching up
-                        with friends, diving into a good book, or simply enjoying a moment of peace.
-                    </p>
-                    <p class="text-lg text-gray-300 leading-relaxed mb-8">
-                        Experience the warmth of Thai hospitality combined with a modern, relaxed ambiance.
-                        Every detail, from our carefully selected beans to our premium spirits, is chosen to ensure a memorable visit.
-                    </p>
-
-                    <div class="mt-12 p-8 bg-gray-900 rounded-lg shadow-xl border border-gray-700">
-                        <h3 class="text-3xl font-semibold text-amber-500 mb-4">Opening Hours</h3>
-                        <p class="text-2xl text-gray-200">Daily: <span class="font-bold">8:00 AM - 11:00 PM</span></p>
-                        <p class="text-md text-gray-400 mt-2">Come for the coffee, stay for the cocktails.</p>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="message" name="message" rows="5" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="Your message..." required></textarea>
                     </div>
-                </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-3 px-4 rounded-md font-semibold hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition duration-300">
+                        Send Message
+                    </button>
+                </form>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
-    <!-- Footer - Location & Contact -->
-    <footer id="contact" class="bg-gray-900 py-16 border-t border-gray-800">
-        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
-            <!-- Location Column -->
-            <div>
-                <h3 class="text-2xl font-semibold text-amber-500 mb-4">Our Location</h3>
-                <p class="text-gray-300 text-lg">
-                    123 Nook Rd, Suthep,<br>
-                    Mueang Chiang Mai District,<br>
-                    Chiang Mai 50200, Thailand
-                </p>
-                <a href="https://maps.app.goo.gl/YourActualGoogleMapsLink" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 transition-colors duration-200 mt-3 inline-block">
-                    Get Directions &rarr;
-                </a>
-            </div>
-
-            <!-- Contact Column -->
-            <div>
-                <h3 class="text-2xl font-semibold text-amber-500 mb-4">Contact Us</h3>
-                <p class="text-gray-300 text-lg mb-2">Phone: <a href="tel:+66812345678" class="hover:text-amber-300 transition-colors duration-200">+66 81 234 5678</a></p>
-                <p class="text-gray-300 text-lg mb-2">Email: <a href="mailto:info@nookcafe.com" class="hover:text-amber-300 transition-colors duration-200">info@nookcafe.com</a></p>
-            </div>
-
-            <!-- Social Column -->
-            <div>
-                <h3 class="text-2xl font-semibold text-amber-500 mb-4">Follow Us</h3>
-                <div class="flex justify-center md:justify-start space-x-6">
-                    <a href="#" class="text-gray-300 hover:text-amber-400 transition-colors duration-200 text-lg">Facebook</a>
-                    <a href="#" class="text-gray-300 hover:text-amber-400 transition-colors duration-200 text-lg">Instagram</a>
-                    <a href="#" class="text-gray-300 hover:text-amber-400 transition-colors duration-200 text-lg">Line</a>
-                </div>
-                <p class="text-gray-500 text-sm mt-8">&copy; 2023 Nook Cafe x Bar. All rights reserved.</p>
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-10">
+        <div class="container mx-auto px-4 text-center md:flex md:justify-between md:items-center">
+            <p class="mb-4 md:mb-0">&copy; 2023 MyBrand. All rights reserved.</p>
+            <div class="flex space-x-6 justify-center">
+                <a href="#" class="hover:text-white transition duration-300">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition duration-300">Terms of Service</a>
+                <!-- Social Media Icons (placeholders) -->
+                <a href="#" class="hover:text-white transition duration-300">Facebook</a>
+                <a href="#" class="hover:text-white transition duration-300">Twitter</a>
             </div>
         </div>
     </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            const navLinks = menu.querySelectorAll('a');
+
+            button.addEventListener('click', function () {
+                menu.classList.toggle('hidden');
+                button.classList.toggle('hamburger-open'); // Toggles class for hamburger animation
+            });
+
+            // Close menu when a link is clicked (for smooth scrolling)
+            navLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    menu.classList.add('hidden');
+                    button.classList.remove('hamburger-open');
+                });
+            });
+        });
+    </script>
 
 </body>
 </html>
